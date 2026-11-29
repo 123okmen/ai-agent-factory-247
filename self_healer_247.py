@@ -27,7 +27,6 @@ SERVICES = [
     ("ai-factory-api", "Master Hub & Sports API", 8099),
     ("puchflix-party", "Watch Party WebRTC Signaling", 9999),
     ("coturn", "Singapore TURN/STUN Relay", 3478),
-    ("omniroute", "OmniRoute Local Gateway", 20129),
     ("hermes-gateway", "Hermes Agent (@alicewordbot)", None),
     ("hermes-web", "Hermes Web Dashboard", 9119),
     ("rexapf-trade", "RexAPF Crypto Trade Bot", None),
@@ -232,6 +231,23 @@ def run_cycle():
         })
 
     sr_status = check_smart_router_and_alice(now)
+
+    # Auto-trim oversized Trade Bot / Hermes logs (>25MB) to protect disk & I/O 24/7
+    for log_fp in (
+        "/opt/ai-factory/crypto-trading-bot/wave_trend_news_bot.log",
+        "/opt/ai-factory/hermes/logs/agent.log",
+        "/opt/ai-factory/hermes/logs/gateway.log",
+    ):
+        try:
+            if os.path.exists(log_fp) and os.path.getsize(log_fp) > 25 * 1024 * 1024:
+                with open(log_fp, "rb") as f:
+                    f.seek(max(0, os.path.getsize(log_fp) - 2 * 1024 * 1024))
+                    tail_bytes = f.read()
+                with open(log_fp, "wb") as f:
+                    f.write(tail_bytes)
+                record_heal(os.path.basename(log_fp), "auto_trim (>25MB -> 2MB)", "CLEANED")
+        except Exception:
+            pass
 
     # Disk pressure auto-remediation (>80% used)
     total_b, used_b, free_b = shutil.disk_usage("/")

@@ -992,10 +992,9 @@ def get_security_telemetry() -> dict:
 
 
 VPS_WHITELIST_SERVICES = [
-    ("alice-smart-router", "Alice Smart AI Router", "Auto-Model-Switch GCP Vertex + 3x Free (:20135)"),
-    ("hermes-gateway", "Hermes Gateway (@alicewordbot)", "Telegram Bot & Cronjobs 24/7"),
+    ("alice-smart-router", "Alice Smart AI Router v2.0", "Auto-Model-Switch GCP Vertex + 3x Free (:20135)"),
+    ("hermes-gateway", "Hermes Gateway (@alicewordbot)", "Telegram Bot, 8 MCPs & Cronjobs 24/7"),
     ("hermes-web", "Hermes Web Dashboard", "Giao diện quản trị nội bộ (:9119)"),
-    ("omniroute", "OmniRoute AI Gateway", "Loopback Secured AI Router (:20129)"),
     ("rexapf-trade", "RexAPF Trade Bot v13.0", "Crypto Futures + Smart AI Router (:49199)"),
     ("puchflix-party", "Watch Party WebRTC Signaling", "Xem Chung Face-to-Face (:9999)"),
     ("coturn", "Singapore TURN/STUN Relay", "Xuyên NAT 4G/WiFi WebRTC (:3478)"),
@@ -1259,7 +1258,6 @@ def execute_factory_action(action: str, payload: dict, client_ip: str) -> dict:
         if os.name != "nt":
             for svc, label in [
                 ("alice-smart-router", "Alice Smart AI Router (:20135)"),
-                ("omniroute", "OmniRoute (:20129)"),
                 ("hermes-gateway", "Hermes Gateway (@alicewordbot)"),
                 ("hermes-web", "Hermes Web UI (:9119)"),
                 ("rexapf-trade", "RexAPF Trade Bot (:49199)"),
