@@ -379,6 +379,57 @@ def get_smart_router_telemetry() -> dict:
     return data
 
 
+def get_ai_mcp_suite_telemetry() -> dict:
+    """Live telemetry for the 4-Pillar AI MCP Suite (LangGraph, Official MCPs, Mem0/Letta/RAG, DSPy)."""
+    mem_db = "/opt/ai-factory/data/alice_memory_rag.db"
+    lg_db = "/opt/ai-factory/data/langgraph_runs.db"
+    dspy_json = "/opt/ai-factory/data/dspy_compiled_prompts.json"
+
+    letta_blocks, mem0_facts, rag_chunks = 0, 0, 0
+    if os.path.exists(mem_db):
+        try:
+            c = sqlite3.connect(f"file:{mem_db}?mode=ro", uri=True, timeout=1.5)
+            letta_blocks = c.execute("SELECT COUNT(*) FROM letta_core_blocks").fetchone()[0]
+            mem0_facts = c.execute("SELECT COUNT(*) FROM mem0_facts").fetchone()[0]
+            rag_chunks = c.execute("SELECT COUNT(*) FROM rag_chunks").fetchone()[0]
+            c.close()
+        except Exception:
+            pass
+
+    council_runs, avg_score = 0, 0.0
+    if os.path.exists(lg_db):
+        try:
+            c = sqlite3.connect(f"file:{lg_db}?mode=ro", uri=True, timeout=1.5)
+            row = c.execute("SELECT COUNT(*), COALESCE(AVG(quality_score), 0) FROM council_runs").fetchone()
+            council_runs = int(row[0] or 0)
+            avg_score = round(float(row[1] or 0.0), 1)
+            c.close()
+        except Exception:
+            pass
+
+    dspy_data = safe_read_json(dspy_json, {})
+    dspy_count = len(dspy_data) if isinstance(dspy_data, dict) else 0
+
+    enabled_mcps = []
+    hcfg = os.path.join(HERMES_DIR, "config.yaml")
+    if os.path.exists(hcfg):
+        try:
+            txt = open(hcfg, "r", encoding="utf-8", errors="ignore").read()
+            for name in ("mcp-memory", "mcp-sequential-thinking", "mcp-filesystem", "mcp-fetch", "alice-council", "alice-sandbox", "alice-memory-rag", "alice-self-improve"):
+                if f"{name}:" in txt:
+                    enabled_mcps.append(name)
+        except Exception:
+            pass
+
+    return {
+        "enabled_mcps": enabled_mcps,
+        "enabled_count": len(enabled_mcps),
+        "langgraph_council": {"runs": council_runs, "avg_score": avg_score},
+        "memory_rag": {"letta_blocks": letta_blocks, "mem0_facts": mem0_facts, "rag_chunks": rag_chunks},
+        "dspy_optimizer": {"compiled_prompts": dspy_count},
+    }
+
+
 def get_hermes_telemetry() -> dict:
     gw = safe_read_json(HERMES_STATE_JSON, {})
     cron_data = safe_read_json(HERMES_CRON_JSON, {"jobs": []})
@@ -1171,6 +1222,7 @@ def build_full_factory_telemetry() -> dict:
         "hermes": hermes,
         "trade_factory": trade,
         "power_plant": routers,
+        "ai_mcp_suite": get_ai_mcp_suite_telemetry(),
         "fnb_factory": fnb,
         "security": sec,
         "healer": get_healer_telemetry(),
