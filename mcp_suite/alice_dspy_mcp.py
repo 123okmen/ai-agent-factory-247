@@ -13,7 +13,10 @@ import time
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("alice-self-improve-dspy")
 

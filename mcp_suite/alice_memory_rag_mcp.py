@@ -27,7 +27,10 @@ import struct
 import time
 import urllib.request
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("alice-memory-rag")
 

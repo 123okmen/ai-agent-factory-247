@@ -26,7 +26,10 @@ import urllib.request
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("alice-council-langgraph")
 

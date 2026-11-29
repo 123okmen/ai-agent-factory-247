@@ -36,7 +36,10 @@ import urllib.request
 import uuid
 
 from bs4 import BeautifulSoup
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("alice-sandbox-browser")
 
