@@ -1007,19 +1007,51 @@ HEALER_STATE_JSON = "/opt/ai-factory/data/healer_state.json" if os.name != "nt" 
 UNIFIED_CONFIG_JSON = "/opt/ai-factory/data/unified_web_config.json" if os.name != "nt" else os.path.join(BASE_DIR, "unified_web_config.json")
 
 
+def default_monetization_config() -> dict:
+    return {
+        "ads_enabled": True,
+        "ads_banner_title": "Tài Trợ Server 4K — Đặt Quảng Cáo Native Không Pop-up",
+        "ads_banner_desc": "Hiển thị sạch, không che phim, không tab rác • Liên hệ hợp tác hoặc bấm xem ưu đãi đối tác",
+        "ads_banner_cta": "Xem Ưu Đãi / Tài Trợ",
+        "ads_banner_url": "",
+        "ads_banner_img": "",
+        "ads_direct_link": "",
+        "ads_infeed_title": "Góc Tài Trợ & Ưu Đãi Thành Viên",
+        "ads_infeed_desc": "Giúp duy trì băng thông phim 4K miễn phí & Watch Party không giật lag.",
+        "ads_infeed_url": "",
+        "ads_infeed_img": "",
+        "donate_enabled": True,
+        "donate_title": "Ủng Hộ Server 4K (Ẩn Danh 100%)",
+        "donate_note": "Mọi khoản ủng hộ ẩn danh được dùng trực tiếp cho hạ tầng Cloudflare, VPS Watch Party & giảm quảng cáo.",
+        "donate_usdt_trc20": "",
+        "donate_usdt_bep20": "",
+        "donate_usdt_ton": "",
+        "donate_sepay_bank": "",
+        "donate_sepay_acc": "",
+        "donate_sepay_prefix": "VNP",
+        "donate_sepay_alias": "Quỹ Server VNPunchFlix (Ẩn Danh)"
+    }
+
+
 def get_unified_web_config() -> dict:
     default_cfg = {
         "brand_name": "VNPunchFlix & AI Agent Factory",
         "global_announcement": "🚀 Hệ thống đồng bộ thời gian thực trên Cloudflare Edge + Singapore VPS 24/7",
         "announcement_active": True,
         "maintenance_mode": False,
-        "default_ai_model": "google/gemini-2.5-flash",
+        "default_ai_model": "alice/auto",
         "sports_blv_default": "hype",
+        "monetization": default_monetization_config(),
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     }
     data = safe_read_json(UNIFIED_CONFIG_JSON, {})
     if isinstance(data, dict):
+        saved_mon = data.get("monetization")
         default_cfg.update(data)
+        mon = default_monetization_config()
+        if isinstance(saved_mon, dict):
+            mon.update(saved_mon)
+        default_cfg["monetization"] = mon
     return default_cfg
 
 
@@ -1534,12 +1566,35 @@ def execute_factory_action(action: str, payload: dict, client_ip: str) -> dict:
             cfg["announcement_active"] = bool(payload["announcement_active"])
         if "maintenance_mode" in payload:
             cfg["maintenance_mode"] = bool(payload["maintenance_mode"])
+        if isinstance(payload.get("monetization"), dict):
+            mon = dict(cfg.get("monetization") or default_monetization_config())
+            in_mon = payload["monetization"]
+            for bk in ("ads_enabled", "donate_enabled"):
+                if bk in in_mon:
+                    mon[bk] = bool(in_mon[bk])
+            for sk in (
+                "ads_banner_title", "ads_banner_desc", "ads_banner_cta", "ads_banner_url",
+                "ads_banner_img", "ads_direct_link", "ads_infeed_title", "ads_infeed_desc",
+                "ads_infeed_url", "ads_infeed_img", "donate_title", "donate_note",
+                "donate_usdt_trc20", "donate_usdt_bep20", "donate_usdt_ton",
+                "donate_sepay_bank", "donate_sepay_acc", "donate_sepay_prefix", "donate_sepay_alias"
+            ):
+                if sk in in_mon:
+                    val = str(in_mon[sk] or "").strip()[:400]
+                    # Sanitize URLs to allow only safe https/http or empty
+                    if sk.endswith("_url") or sk.endswith("_img") or sk.endswith("_link"):
+                        if val and not (val.startswith("https://") or val.startswith("http://")):
+                            val = ""
+                    if sk == "donate_sepay_prefix":
+                        val = re.sub(r"[^A-Za-z0-9]", "", val).upper()[:12] or "VNP"
+                    mon[sk] = val
+            cfg["monetization"] = mon
         cfg["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         os.makedirs(os.path.dirname(UNIFIED_CONFIG_JSON), exist_ok=True)
         with open(UNIFIED_CONFIG_JSON, "w", encoding="utf-8") as f:
             json.dump(cfg, f, ensure_ascii=False, indent=2)
-        write_audit_log("SAVE_WEB_CONFIG", client_ip, "Updated unified live web config", "INFO")
-        return {"ok": True, "config": cfg, "message": "✅ Đã lưu & đồng bộ cấu hình trực tiếp cho toàn bộ website!"}
+        write_audit_log("SAVE_WEB_CONFIG", client_ip, "Updated unified live web & monetization config", "INFO")
+        return {"ok": True, "config": cfg, "message": "✅ Đã lưu & đồng bộ cấu hình Live + Ads + Donate Ẩn Danh toàn hệ thống!"}
 
     elif action == "trigger_self_heal":
         if os.name == "nt":
@@ -1999,7 +2054,9 @@ class FactoryRequestHandler(SimpleHTTPRequestHandler):
                 "config": get_unified_web_config(),
                 "virtual_pc": get_virtual_pc_telemetry(),
                 "security": get_security_telemetry(),
-                "gym_leads": get_gym_leads()
+                "gym_leads": get_gym_leads(),
+                "power_plant": get_routers_and_cloud_telemetry(),
+                "ai_mcp_suite": get_ai_mcp_suite_telemetry()
             })
             return
 
