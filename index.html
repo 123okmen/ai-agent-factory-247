@@ -7,29 +7,34 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://136.85.54.204.sslip.io http://localhost:8099 http://127.0.0.1:8099; base-uri 'self'; form-action 'self';" />
   <title>AI AGENT FACTORY 24/7 — NGUYỄN TÂN KHANH ENTERPRISE COMMAND CENTER</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319191b' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Crect x='9' y='10' width='14' height='12' rx='2' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3Ccircle cx='13' cy='16' r='1.5' fill='%2338bdf8'/%3E%3Ccircle cx='19' cy='16' r='1.5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./design-tokens.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
-      --bg-deep: #050711;
-      --bg-panel: #0b1021;
-      --bg-card: rgba(15, 23, 42, 0.86);
-      --bg-card-hover: rgba(24, 37, 68, 0.95);
-      --border-dim: rgba(56, 189, 248, 0.18);
-      --border-glow: rgba(0, 242, 254, 0.55);
-      --cyan: #00f2fe;
+      --bg-deep: var(--ramp-graphite-deep, #0f0f10);
+      --bg-panel: var(--ramp-graphite-bg, #141415);
+      --bg-card: var(--ramp-graphite-card, #19191b);
+      --bg-card-hover: var(--ramp-graphite-raised, #232325);
+      --border-dim: rgba(237, 237, 237, 0.10);
+      --border-glow: rgba(56, 189, 248, 0.55);
+      --cyan: #38bdf8;
       --blue: #38bdf8;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --pink: #ec4899;
-      --violet: #a855f7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --accent: #0369a1;
+      --accent-hover: #0284c7;
+      --accent-ink: #ffffff;
+      --focus-ring-color: #38bdf8;
+      --emerald: var(--status-positive-dark, #4cc38a);
+      --amber: var(--status-warning-dark, #eab308);
+      --rose: var(--status-negative-dark, #e5484d);
+      --text-main: var(--ramp-graphite-text, #ededed);
+      --text-secondary: var(--ramp-graphite-secondary, #a1a1a6);
+      --text-muted: #9ca3af;
+      --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * {
@@ -38,19 +43,33 @@
       padding: 0;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ui-icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
     body {
       background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 10% 15%, rgba(236, 72, 153, 0.09) 0%, transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(0, 242, 254, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.10) 0%, transparent 45%),
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text-main);
       font-family: var(--font-sans);
+      font-size: var(--text-base, 16px);
+      line-height: var(--leading-body, 1.5);
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     body.vault-locked {
       overflow: hidden !important;
@@ -60,41 +79,9 @@
     body.vault-locked > section,
     body.vault-locked > nav,
     body.vault-locked > main,
-    body.vault-locked > footer {
+    body.vault-locked > footer,
+    body.vault-locked > aside {
       display: none !important;
-    }
-
-    /* ======================== ANIME CYBER WARP TAB SHUTTER ======================== */
-    #tab-warp-fx {
-      position: fixed;
-      inset: 0;
-      z-index: 800;
-      pointer-events: none;
-      opacity: 0;
-      background:
-        radial-gradient(circle at center, rgba(0, 242, 254, 0.22) 0%, rgba(236, 72, 153, 0.14) 45%, transparent 75%);
-      transition: opacity 0.28s ease;
-    }
-    #tab-warp-fx.trigger {
-      opacity: 1;
-    }
-    #tab-warp-beam {
-      position: fixed;
-      top: 0;
-      left: -120%;
-      width: 80%;
-      height: 100vh;
-      z-index: 801;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.28), rgba(236, 72, 153, 0.25), transparent);
-      transform: skewX(-22deg);
-    }
-    #tab-warp-beam.sweep {
-      animation: animeSweep 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes animeSweep {
-      0% { left: -120%; opacity: 1; }
-      100% { left: 160%; opacity: 0; }
     }
 
     /* ======================== ZERO-TRUST VAULT LOCK SCREEN ======================== */
@@ -102,159 +89,190 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at center, #0e1730 0%, #03050a 100%);
+      background: var(--bg-deep);
+      background-image:
+        linear-gradient(rgba(237, 237, 237, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(237, 237, 237, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+      padding: var(--space-4, 16px);
+      overflow-y: auto;
+      transition: opacity var(--duration-modal, 250ms) var(--ease-out), visibility var(--duration-modal, 250ms);
     }
     #vault-overlay.hidden {
       opacity: 0;
-      transform: scale(1.06);
       visibility: hidden;
       pointer-events: none;
+      display: none;
     }
     .vault-box {
       width: 100%;
-      max-width: 490px;
-      background: rgba(11, 18, 36, 0.94);
-      border: 1px solid rgba(0, 242, 254, 0.4);
-      border-radius: 24px;
-      padding: 36px 32px;
-      box-shadow: 0 0 70px rgba(0, 242, 254, 0.16), 0 0 40px rgba(236, 72, 153, 0.12), inset 0 0 25px rgba(0, 242, 254, 0.06);
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid rgba(237, 237, 237, 0.14);
+      border-top: 2px solid var(--cyan);
+      border-radius: var(--radius-lg, 16px);
+      padding: var(--space-8, 32px) var(--space-6, 24px);
+      box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.28));
       position: relative;
-      overflow: hidden;
-    }
-    .vault-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -50%;
-      width: 200%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), var(--emerald), var(--violet), transparent);
-      animation: scanline 3s linear infinite;
-    }
-    @keyframes scanline {
-      0% { transform: translateX(-30%); }
-      100% { transform: translateX(30%); }
     }
     .vault-chibi-mascot {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 16px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(236, 72, 153, 0.22));
-      border: 2px solid rgba(0, 242, 254, 0.55);
+      width: 64px;
+      height: 64px;
+      margin: 0 auto var(--space-4, 16px);
+      border-radius: var(--radius-md, 12px);
+      background: var(--bg-card-hover);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
-      box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
-      animation: chibiFloat 2.6s ease-in-out infinite;
-    }
-    @keyframes chibiFloat {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
     }
     .vault-title {
       text-align: center;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #fff, var(--cyan), #f472b6, var(--emerald));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: var(--font-semibold, 600);
+      line-height: var(--leading-heading, 1.15);
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      margin-bottom: var(--space-2, 8px);
     }
     .vault-sub {
       text-align: center;
-      font-size: 12.5px;
+      font-size: var(--text-sm, 14px);
       color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 20px;
+      line-height: var(--leading-body, 1.5);
+      margin: 0 auto var(--space-4, 16px);
+      max-width: 42ch;
+    }
+    .vault-sub b {
+      color: var(--text-main);
+      font-weight: var(--font-semibold, 600);
     }
     .vault-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--space-2, 8px);
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: var(--space-6, 24px);
     }
     .v-badge {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--cyan);
+      font-size: var(--text-xs, 12px);
+      padding: var(--space-1, 4px) var(--space-2, 8px);
+      border-radius: var(--radius-sm, 8px);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      color: var(--text-secondary);
     }
     .vault-input-wrap {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: var(--space-3, 12px);
     }
     .vault-input {
       width: 100%;
-      padding: 14px 44px 14px 16px;
-      border-radius: 13px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(4, 8, 18, 0.92);
-      color: #fff;
+      min-height: 48px;
+      padding: var(--space-3, 12px) 52px var(--space-3, 12px) var(--space-4, 16px);
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid rgba(237, 237, 237, 0.18);
+      background: var(--bg-deep);
+      color: var(--text-main);
       font-family: var(--font-mono);
-      font-size: 15px;
-      outline: none;
-      transition: all 0.2s;
+      font-size: var(--text-base, 16px);
+      transition: border-color var(--duration-fast, 150ms) var(--ease-out);
     }
-    .vault-input:focus {
+    .vault-input:focus-visible {
       border-color: var(--cyan);
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+      outline: var(--focus-ring-width, 2px) solid var(--cyan);
+      outline-offset: 2px;
     }
     .vault-toggle-pw {
       position: absolute;
-      right: 12px;
+      right: 4px;
       top: 50%;
       transform: translateY(-50%);
-      background: none;
-      border: none;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm, 8px);
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 16px;
+      transition: color var(--duration-fast, 150ms), background-color var(--duration-fast, 150ms);
+    }
+    .vault-toggle-pw:hover {
+      color: var(--text-main);
+      background: var(--bg-card-hover);
     }
     .vault-btn {
       width: 100%;
-      padding: 14px;
-      border-radius: 13px;
-      border: none;
-      background: linear-gradient(135deg, #00f2fe, #ec4899, #a855f7);
-      background-size: 200% 200%;
-      animation: gradientShift 4s ease infinite;
-      color: #fff;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-      font-weight: 800;
-      font-size: 14.5px;
-      letter-spacing: 0.6px;
+      min-height: 48px;
+      padding: var(--space-3, 12px) var(--space-4, 16px);
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-sans);
+      font-weight: var(--font-semibold, 600);
+      font-size: 15px;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 6px 26px rgba(0, 242, 254, 0.32);
-    }
-    @keyframes gradientShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2, 8px);
+      transition: background-color var(--duration-fast, 150ms) var(--ease-out), transform var(--duration-fast, 150ms) var(--ease-out);
     }
     .vault-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(236, 72, 153, 0.45);
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .vault-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
+    }
+    .vault-footer {
+      margin-top: var(--space-4, 16px);
+      padding-top: var(--space-4, 16px);
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3, 12px);
+      flex-wrap: wrap;
+    }
+    .vault-home-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: var(--text-sm, 14px);
+      font-weight: var(--font-medium, 500);
+      min-height: 44px;
+      padding: var(--space-2, 8px) var(--space-4, 16px);
+      border-radius: var(--radius-sm, 8px);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2, 8px);
+      transition: background-color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);
+    }
+    .vault-home-link:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
     }
     .vault-error {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fda4af;
-      font-size: 12.5px;
+      margin-top: var(--space-3, 12px);
+      padding: var(--space-3, 12px);
+      border-radius: var(--radius-sm, 8px);
+      background: rgba(229, 72, 77, 0.14);
+      border: 1px solid rgba(229, 72, 77, 0.45);
+      color: #fca5a5;
+      font-size: var(--text-sm, 14px);
       text-align: center;
       display: none;
     }
@@ -264,59 +282,52 @@
       position: sticky;
       top: 0;
       z-index: 150;
-      background: rgba(6, 11, 24, 0.9);
-      backdrop-filter: blur(18px);
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border-dim);
-      padding: 11px 22px;
+      padding: var(--space-3, 12px) var(--space-6, 24px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--space-3, 12px);
     }
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: var(--space-3, 12px);
     }
     .factory-core-icon {
       width: 44px;
       height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.22), rgba(236, 72, 153, 0.22));
-      border: 1px solid var(--cyan);
+      border-radius: var(--radius-md, 12px);
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 23px;
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+      flex-shrink: 0;
     }
     .pulse-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
       display: inline-block;
-      animation: pulseGlow 1.6s infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.65; }
+      flex-shrink: 0;
     }
     .brand-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      font-size: 16px;
+      font-weight: var(--font-semibold, 600);
+      line-height: var(--leading-heading, 1.15);
+      letter-spacing: 0.01em;
       display: flex;
       align-items: center;
-      gap: 9px;
-      background: linear-gradient(90deg, #fff, var(--cyan), #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      gap: var(--space-2, 8px);
+      color: var(--text-main);
     }
     .brand-meta {
-      font-size: 11.5px;
+      font-size: var(--text-xs, 12px);
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
@@ -324,179 +335,185 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2, 8px);
       flex-wrap: wrap;
     }
     .action-btn {
-      padding: 8px 13px;
-      border-radius: 10px;
+      min-height: 44px;
+      padding: var(--space-2, 8px) var(--space-4, 16px);
+      border-radius: var(--radius-sm, 8px);
       border: 1px solid var(--border-dim);
-      background: rgba(15, 23, 42, 0.88);
+      background: var(--bg-card);
       color: var(--text-main);
-      font-size: 12px;
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm, 14px);
+      font-weight: var(--font-semibold, 600);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      justify-content: center;
+      gap: var(--space-2, 8px);
+      transition: background-color var(--duration-fast, 150ms) var(--ease-out), border-color var(--duration-fast, 150ms) var(--ease-out);
     }
     .action-btn:hover {
       border-color: var(--cyan);
-      background: rgba(25, 38, 70, 0.96);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 242, 254, 0.18);
+      background: var(--bg-card-hover);
     }
     .action-btn.emerald {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
+      border-color: rgba(76, 195, 138, 0.45);
+      background: rgba(76, 195, 138, 0.12);
+      color: #86efac;
     }
-    .action-btn.pink {
-      border-color: rgba(236, 72, 153, 0.55);
-      background: rgba(236, 72, 153, 0.16);
-      color: #f9a8d4;
+    .action-btn.accent {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .action-btn.accent:hover {
+      background: var(--accent-hover);
     }
     .action-btn.danger {
-      border-color: rgba(244, 63, 94, 0.5);
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
+      border-color: rgba(229, 72, 77, 0.45);
+      background: rgba(229, 72, 77, 0.14);
+      color: #fca5a5;
     }
 
     /* ======================== KPI RIBBON ======================== */
     .kpi-ribbon {
+      max-width: 1320px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      padding: 14px 22px 6px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: var(--space-3, 12px);
+      padding: var(--space-4, 16px) var(--space-6, 24px) var(--space-2, 8px);
     }
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
-      border-radius: 15px;
-      padding: 13px 15px;
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-4, 16px);
       position: relative;
-      overflow: hidden;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: border-color var(--duration-fast, 150ms) var(--ease-out);
     }
     .kpi-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-glow);
-      box-shadow: 0 8px 25px rgba(0, 242, 254, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
     }
     .kpi-label {
-      font-size: 11px;
+      font-size: var(--text-xs, 12px);
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-2, 8px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--space-2, 8px);
+    }
+    .kpi-label > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .kpi-label .status-pill {
       white-space: nowrap;
       flex-shrink: 0;
     }
     .kpi-value {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: var(--text-lg, 20px);
+      font-weight: var(--font-semibold, 600);
       font-family: var(--font-mono);
-      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-1, 4px);
+      color: var(--text-main);
     }
     .kpi-sub {
-      font-size: 11px;
+      font-size: var(--text-xs, 12px);
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
 
-    /* ======================== ANIMATED NAVIGATION TABS ======================== */
+    /* ======================== NAVIGATION TABS ======================== */
     .nav-tabs {
+      max-width: 1320px;
+      margin: 0 auto;
       display: flex;
-      gap: 9px;
-      padding: 10px 22px;
+      gap: var(--space-2, 8px);
+      padding: var(--space-3, 12px) var(--space-6, 24px);
       overflow-x: auto;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      border-bottom: 1px solid var(--border-dim);
       position: relative;
     }
     .tab-btn {
-      padding: 10px 16px;
-      border-radius: 12px;
+      min-height: 44px;
+      padding: var(--space-2, 8px) var(--space-4, 16px);
+      border-radius: var(--radius-sm, 8px);
       border: 1px solid var(--border-dim);
-      background: rgba(15, 23, 42, 0.78);
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 800;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: var(--font-semibold, 600);
       cursor: pointer;
       white-space: nowrap;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--space-2, 8px);
       position: relative;
-      overflow: hidden;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: background-color var(--duration-fast, 150ms) var(--ease-out), border-color var(--duration-fast, 150ms) var(--ease-out), color var(--duration-fast, 150ms);
     }
     .tab-btn:hover {
-      color: #fff;
-      border-color: rgba(0, 242, 254, 0.4);
-      transform: translateY(-2px);
+      color: var(--text-main);
+      border-color: rgba(56, 189, 248, 0.4);
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.22), rgba(236, 72, 153, 0.20), rgba(168, 85, 247, 0.20));
+      background: var(--bg-card-hover);
       border-color: var(--cyan);
-      color: #fff;
-      box-shadow: 0 0 24px rgba(0, 242, 254, 0.28), inset 0 0 12px rgba(236, 72, 153, 0.15);
-      transform: translateY(-2px) scale(1.02);
+      color: var(--text-main);
     }
     .tab-btn.active::after {
       content: "";
       position: absolute;
       bottom: 0;
-      left: 10%;
-      width: 80%;
-      height: 3px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--emerald));
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cyan);
     }
 
-    /* ======================== 3D PERSPECTIVE TAB TRANSITIONS ======================== */
+    /* ======================== TAB SECTION TRANSITION ======================== */
     .view-section {
       display: none;
-      padding: 18px 22px 38px;
-      transform-origin: center top;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-6, 24px) var(--space-6, 24px) var(--space-12, 48px);
     }
     .view-section.active {
       display: block;
-      animation: tabCyberEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tabFadeIn var(--duration-base, 200ms) var(--ease-out) forwards;
     }
-    @keyframes tabCyberEnter {
-      0% {
+    @keyframes tabFadeIn {
+      from {
         opacity: 0;
-        transform: perspective(1200px) rotateX(6deg) translateY(24px) scale(0.97);
-        filter: blur(6px);
+        transform: translateY(4px);
       }
-      60% {
-        filter: blur(0px);
-      }
-      100% {
+      to {
         opacity: 1;
-        transform: perspective(1200px) rotateX(0deg) translateY(0px) scale(1);
-        filter: blur(0px);
+        transform: translateY(0);
       }
     }
 
-    /* ======================== VIEW 1: 3D ANIME CHIBI FACTORY WORLD ======================== */
+    /* ======================== VIEW 1: 3D CHIBI FACTORY WORLD ======================== */
     .chibi-world-wrapper {
       position: relative;
       width: 100%;
-      height: 650px;
-      border-radius: 20px;
-      border: 1px solid rgba(0, 242, 254, 0.38);
-      background: radial-gradient(circle at 50% 35%, #111c38 0%, #050814 100%);
+      height: 620px;
+      border-radius: var(--radius-lg, 16px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: var(--bg-deep);
       overflow: hidden;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65), inset 0 0 50px rgba(0, 242, 254, 0.08);
-      margin-bottom: 16px;
+      box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.25));
+      margin-bottom: var(--space-4, 16px);
     }
     #chibi-3d-canvas {
       width: 100%;
@@ -519,28 +536,27 @@
       pointer-events: auto;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.15s ease;
+      transition: transform var(--duration-fast, 150ms) var(--ease-out);
       z-index: 20;
     }
     .chibi-floating-tag:hover {
-      transform: translate(-50%, -106%) scale(1.08);
+      transform: translate(-50%, -104%) scale(1.04);
       z-index: 40;
     }
     .chibi-tag-card {
-      background: rgba(8, 13, 28, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid var(--cyan);
-      border-radius: 12px;
-      padding: 4px 9px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      background: rgba(25, 25, 27, 0.94);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-sm, 8px);
+      padding: var(--space-1, 4px) var(--space-2, 8px);
+      box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.25));
       text-align: center;
-      min-width: 125px;
-      max-width: 185px;
+      min-width: 132px;
+      max-width: 196px;
     }
     .chibi-tag-name {
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
+      font-size: 12px;
+      font-weight: var(--font-semibold, 600);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -549,7 +565,7 @@
     }
     .chibi-tag-bubble {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 11px;
       color: #bae6fd;
       white-space: nowrap;
       overflow: hidden;
@@ -559,249 +575,226 @@
 
     .world-hud-top {
       position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
+      top: var(--space-3, 12px);
+      left: var(--space-4, 16px);
+      right: var(--space-4, 16px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--space-2, 8px);
       pointer-events: none;
       z-index: 30;
     }
     .world-hud-box {
       pointer-events: auto;
-      background: rgba(8, 14, 29, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 242, 254, 0.35);
-      border-radius: 13px;
-      padding: 9px 14px;
+      background: rgba(20, 20, 21, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-2, 8px) var(--space-3, 12px);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2, 8px);
       flex-wrap: wrap;
     }
     .cam-btn {
-      padding: 6px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      background: rgba(15, 23, 42, 0.9);
-      color: #e2e8f0;
-      font-size: 11.5px;
-      font-weight: 700;
+      min-height: 44px;
+      padding: var(--space-2, 8px) var(--space-3, 12px);
+      border-radius: var(--radius-sm, 8px);
+      border: 1px solid var(--border-dim);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: var(--font-medium, 500);
       cursor: pointer;
-      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);
     }
     .cam-btn:hover, .cam-btn.active {
       border-color: var(--cyan);
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.24), rgba(236, 72, 153, 0.24));
-      color: #fff;
-      box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
     /* Chibi Character Roster Dock at Bottom of 3D World */
     .chibi-roster-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: var(--space-3, 12px);
     }
     .chibi-roster-card {
-      background: linear-gradient(145deg, rgba(16, 24, 46, 0.92), rgba(9, 14, 28, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 14px;
-      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-3, 12px);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: var(--space-3, 12px);
+      text-align: left;
+      min-height: 60px;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      transition: border-color var(--duration-fast, 150ms) var(--ease-out), background-color var(--duration-fast, 150ms) var(--ease-out);
     }
     .chibi-roster-card:hover {
-      transform: translateY(-3px) scale(1.02);
       border-color: var(--cyan);
-      box-shadow: 0 8px 22px rgba(0, 242, 254, 0.2);
+      background: var(--bg-card-hover);
     }
     .chibi-avatar-circle {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
+      border-radius: var(--radius-sm, 8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: var(--font-semibold, 600);
+      letter-spacing: 0.04em;
       flex-shrink: 0;
-      border: 1.5px solid rgba(255,255,255,0.3);
+      border: 1px solid rgba(237, 237, 237, 0.25);
     }
 
     /* ======================== VIEW 2: 2.5D CONVEYOR FLOOR ======================== */
     .factory-banner {
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(14, 45, 75, 0.7), rgba(38, 16, 55, 0.75));
-      border: 1px solid rgba(0, 242, 254, 0.32);
-      border-radius: 16px;
-      padding: 15px 20px;
-      margin-bottom: 18px;
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-4, 16px) var(--space-6, 24px);
+      margin-bottom: var(--space-4, 16px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--space-3, 12px);
     }
     .conveyor-pipeline-grid {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: var(--space-4, 16px);
     }
     .production-line {
-      background: rgba(10, 17, 32, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 18px;
-      padding: 18px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-lg, 16px);
+      padding: var(--space-4, 16px) var(--space-6, 24px);
       position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.16));
     }
     .line-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(56, 189, 248, 0.22);
+      gap: var(--space-3, 12px);
+      margin-bottom: var(--space-4, 16px);
+      padding-bottom: var(--space-3, 12px);
+      border-bottom: 1px solid var(--border-dim);
     }
     .line-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2, 8px);
       font-size: 15px;
-      font-weight: 800;
+      font-weight: var(--font-semibold, 600);
+      line-height: var(--leading-heading, 1.15);
     }
     .line-tag {
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: rgba(0, 242, 254, 0.12);
-      border: 1px solid rgba(0, 242, 254, 0.35);
+      font-size: var(--text-xs, 12px);
+      padding: var(--space-1, 4px) var(--space-2, 8px);
+      border-radius: var(--radius-sm, 8px);
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--cyan);
     }
     .stations-track {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: var(--space-4, 16px);
       position: relative;
     }
     .station-node {
-      background: linear-gradient(160deg, rgba(17, 26, 48, 0.95), rgba(9, 14, 28, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 14px;
-      padding: 14px 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-4, 16px);
       position: relative;
       cursor: pointer;
-      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+      text-align: left;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      transition: border-color var(--duration-fast, 150ms), background-color var(--duration-fast, 150ms);
     }
     .station-node:hover {
-      transform: translateY(-4px);
       border-color: var(--cyan);
-      box-shadow: 0 10px 26px rgba(0, 242, 254, 0.2);
-    }
-    .station-node::after {
-      content: "➔";
-      position: absolute;
-      right: -14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--cyan);
-      font-size: 15px;
-      text-shadow: 0 0 8px var(--cyan);
-      animation: arrowFlow 1.2s infinite ease-in-out;
-    }
-    .station-node:last-child::after {
-      display: none;
-    }
-    @keyframes arrowFlow {
-      0%, 100% { transform: translate(0, -50%); opacity: 0.5; }
-      50% { transform: translate(3px, -50%); opacity: 1; }
+      background: var(--bg-card-hover);
     }
     .station-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: var(--space-2, 8px);
+      margin-bottom: var(--space-2, 8px);
     }
     .station-icon-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-    .gear-spin {
-      display: inline-block;
-      animation: spin360 6s linear infinite;
-    }
-    @keyframes spin360 {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      gap: var(--space-2, 8px);
+      color: var(--cyan);
     }
     .station-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #fff;
+      font-size: var(--text-sm, 14px);
+      font-weight: var(--font-semibold, 600);
+      color: var(--text-main);
     }
     .station-role {
-      font-size: 11.5px;
+      font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 10px;
-      line-height: 1.4;
+      margin-bottom: var(--space-3, 12px);
+      line-height: var(--leading-body, 1.5);
     }
     .station-bubble {
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      background: rgba(3, 7, 18, 0.85);
-      border-left: 3px solid var(--cyan);
+      font-size: var(--text-xs, 12px);
+      padding: var(--space-2, 8px);
+      border-radius: var(--radius-sm, 8px);
+      background: var(--bg-deep);
+      border-left: 2px solid var(--cyan);
       color: #bae6fd;
-      margin-bottom: 9px;
+      margin-bottom: var(--space-3, 12px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .conveyor-belt-bar {
-      height: 6px;
-      border-radius: 99px;
-      background: rgba(15, 23, 42, 0.9);
+      height: 4px;
+      border-radius: 4px;
+      background: var(--bg-deep);
       overflow: hidden;
       position: relative;
     }
     .conveyor-belt-fill {
       position: absolute;
       inset: 0;
-      background: repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 10px,
-        var(--cyan) 10px,
-        var(--pink) 22px
-      );
-      background-size: 200% 100%;
-      animation: beltMove 1.6s linear infinite;
-    }
-    @keyframes beltMove {
-      0% { background-position: 100% 0; }
-      100% { background-position: 0 0; }
+      width: 100%;
+      background: rgba(56, 189, 248, 0.45);
     }
 
     /* ======================== VIEW 3: LANGGRAPH NODE DAG ======================== */
     .dag-container {
-      background: rgba(7, 12, 24, 0.95);
-      border: 1px solid rgba(0, 242, 254, 0.3);
-      border-radius: 18px;
-      height: 650px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-lg, 16px);
+      height: 620px;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 0 50px rgba(0, 242, 254, 0.06);
     }
     #dag-canvas {
       width: 100%;
@@ -811,15 +804,15 @@
     }
     .dag-legend {
       position: absolute;
-      top: 14px;
-      left: 16px;
-      background: rgba(11, 17, 32, 0.9);
+      top: var(--space-3, 12px);
+      left: var(--space-4, 16px);
+      background: rgba(20, 20, 21, 0.92);
       border: 1px solid var(--border-dim);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 11.5px;
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-2, 8px) var(--space-3, 12px);
+      font-size: var(--text-xs, 12px);
       display: flex;
-      gap: 14px;
+      gap: var(--space-3, 12px);
       flex-wrap: wrap;
     }
     .legend-item {
@@ -836,88 +829,100 @@
     /* ======================== PANELS & TABLES ======================== */
     .two-col-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      gap: 18px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+      gap: var(--space-4, 16px);
+      margin-bottom: var(--space-4, 16px);
     }
     .three-col-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: var(--space-4, 16px);
+      margin-bottom: var(--space-4, 16px);
     }
     .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: var(--radius-lg, 16px);
+      padding: var(--space-4, 16px);
     }
     .panel-title {
       font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 14px;
+      font-weight: var(--font-semibold, 600);
+      line-height: var(--leading-heading, 1.15);
+      margin-bottom: var(--space-3, 12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: var(--space-2, 8px);
+    }
+    .panel-title > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2, 8px);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
     }
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .data-table th, .data-table td {
-      padding: 10px 10px;
+      padding: var(--space-3, 12px) var(--space-2, 8px);
       text-align: left;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+      border-bottom: 1px solid var(--border-dim);
     }
     .data-table th {
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: var(--text-xs, 12px);
       text-transform: uppercase;
       font-family: var(--font-mono);
+      font-weight: var(--font-medium, 500);
     }
     .terminal-box {
-      background: #03060d;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-3, 12px);
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      line-height: 1.55;
+      font-size: var(--text-xs, 12px);
+      line-height: var(--leading-body, 1.5);
       color: #a7f3d0;
       max-height: 300px;
       overflow-y: auto;
     }
     .terminal-line {
       padding: 2px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.04);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
       word-break: break-all;
     }
     .status-pill {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 99px;
+      font-size: 11px;
+      font-weight: var(--font-semibold, 600);
+      padding: var(--space-1, 4px) var(--space-2, 8px);
+      border-radius: var(--radius-sm, 8px);
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
     .status-pill.ok {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #34d399;
+      background: rgba(76, 195, 138, 0.14);
+      border: 1px solid rgba(76, 195, 138, 0.42);
+      color: #6ee7b7;
     }
     .status-pill.warn {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.42);
+      color: #fde047;
     }
     .status-pill.err {
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fb7185;
+      background: rgba(229, 72, 77, 0.14);
+      border: 1px solid rgba(229, 72, 77, 0.45);
+      color: #fca5a5;
     }
 
     /* ======================== STATION INSPECTOR DRAWER ======================== */
@@ -929,80 +934,70 @@
       max-width: 500px;
       height: 100vh;
       z-index: 300;
-      background: rgba(8, 13, 26, 0.98);
+      background: var(--bg-panel);
       border-left: 1px solid var(--cyan);
-      box-shadow: -15px 0 45px rgba(0, 0, 0, 0.75);
-      padding: 22px;
+      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45);
+      padding: var(--space-6, 24px);
       overflow-y: auto;
-      transition: right 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: right var(--duration-modal, 250ms) var(--ease-out);
     }
     #inspector-drawer.open {
       right: 0;
     }
     .toast-bar {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: var(--space-6, 24px);
+      right: var(--space-6, 24px);
       z-index: 950;
-      background: rgba(11, 18, 35, 0.96);
+      background: var(--bg-card);
       border: 1px solid var(--cyan);
-      border-radius: 12px;
-      padding: 12px 18px;
-      color: #fff;
-      font-size: 13px;
-      box-shadow: 0 10px 30px rgba(0, 242, 254, 0.28);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-3, 12px) var(--space-4, 16px);
+      color: var(--text-main);
+      font-size: var(--text-sm, 14px);
+      box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.25));
       display: none;
     }
 
     /* ======================== LIVE ENTERPRISE SYSTEM MATRIX ======================== */
     .live-matrix-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+      gap: var(--space-2, 8px);
+      margin-bottom: var(--space-4, 16px);
     }
     .live-node-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(11, 18, 36, 0.92), rgba(15, 23, 42, 0.78));
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      backdrop-filter: blur(12px);
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: var(--space-2, 8px);
+      padding: var(--space-3, 12px);
+      border-radius: var(--radius-md, 12px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      transition: border-color var(--duration-fast, 150ms);
     }
     .live-node-pill:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 242, 254, 0.55);
-      box-shadow: 0 8px 22px rgba(0, 242, 254, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
     }
     .live-led {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
       background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      animation: livePulse 2s ease-in-out infinite;
     }
     .live-led.off {
       background: var(--amber);
-      box-shadow: 0 0 10px var(--amber);
-    }
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
     }
     .live-node-title {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: var(--font-semibold, 600);
       color: var(--text-main);
-      line-height: 1.2;
+      line-height: 1.25;
     }
     .live-node-sub {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -1011,42 +1006,40 @@
     }
     .world-hud-bottom {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
+      left: var(--space-4, 16px);
+      right: var(--space-4, 16px);
+      bottom: var(--space-4, 16px);
       z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: var(--space-3, 12px);
       pointer-events: none;
     }
     .live-telemetry-hud {
       pointer-events: auto;
-      background: rgba(5, 9, 22, 0.84);
-      border: 1px solid rgba(0, 242, 254, 0.3);
-      border-radius: 12px;
-      padding: 10px 14px;
-      backdrop-filter: blur(14px);
-      min-width: 300px;
+      background: rgba(20, 20, 21, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-md, 12px);
+      padding: var(--space-3, 12px) var(--space-4, 16px);
+      min-width: min(100%, 300px);
       max-width: 520px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
     .live-telemetry-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: var(--space-2, 8px);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--cyan);
-      margin-bottom: 5px;
-      letter-spacing: 0.4px;
+      margin-bottom: var(--space-1, 4px);
     }
     .live-telemetry-line {
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: #cbd5e1;
+      font-size: var(--text-xs, 12px);
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1055,95 +1048,177 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      border-radius: 12px;
-      background: rgba(5, 9, 22, 0.84);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      backdrop-filter: blur(14px);
+      gap: var(--space-2, 8px);
+      padding: var(--space-2, 8px) var(--space-3, 12px);
+      border-radius: var(--radius-md, 12px);
+      background: rgba(20, 20, 21, 0.92);
+      border: 1px solid rgba(76, 195, 138, 0.38);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: var(--text-xs, 12px);
       color: #6ee7b7;
     }
 
     /* ======================== VIRTUAL PC MANAGER (TAB 7) ======================== */
     .vps-gauge-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: var(--space-4, 16px);
+      margin-bottom: var(--space-4, 16px);
     }
     .vps-gauge-card {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
-      border-radius: 16px;
-      padding: 16px 18px;
-      backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg, 16px);
+      padding: var(--space-4, 16px);
     }
     .vps-gauge-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: var(--text-xs, 12px);
+      font-weight: var(--font-semibold, 600);
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: var(--space-2, 8px);
+    }
+    .vps-gauge-head > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .vps-gauge-val {
       font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: var(--text-xl, 24px);
+      font-weight: var(--font-semibold, 600);
       color: var(--text-main);
-      margin-bottom: 8px;
+      margin-bottom: var(--space-2, 8px);
     }
     .vps-bar-track {
       width: 100%;
       height: 8px;
-      border-radius: 99px;
-      background: rgba(148, 163, 184, 0.16);
+      border-radius: 4px;
+      background: rgba(237, 237, 237, 0.12);
       overflow: hidden;
-      margin-bottom: 6px;
+      margin-bottom: var(--space-2, 8px);
     }
     .vps-bar-fill {
       height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      transition: width 0.4s ease;
+      border-radius: 4px;
+      background: var(--cyan);
+      transition: width var(--duration-base, 200ms) var(--ease-out);
     }
-    .vps-bar-fill.warn { background: linear-gradient(90deg, var(--amber), #fb923c); }
-    .vps-bar-fill.err { background: linear-gradient(90deg, var(--rose), #ef4444); }
+    .vps-bar-fill.warn { background: var(--amber); }
+    .vps-bar-fill.err { background: var(--rose); }
     .vps-mini-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
+      min-height: 44px;
+      padding: var(--space-2, 8px) var(--space-3, 12px);
+      border-radius: var(--radius-sm, 8px);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(15, 23, 42, 0.9);
+      background: var(--bg-deep);
       color: var(--cyan);
-      font-size: 11px;
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: var(--text-xs, 12px);
+      font-weight: var(--font-semibold, 600);
       cursor: pointer;
-      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);
     }
-    .vps-mini-btn:hover { background: rgba(0, 242, 254, 0.18); border-color: var(--cyan); }
-    .vps-mini-btn.ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .vps-mini-btn.danger { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
-    .vps-mini-btn.warn { border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .vps-mini-btn:hover { background: var(--bg-card-hover); border-color: var(--cyan); }
+    .vps-mini-btn.ok { border-color: rgba(76, 195, 138, 0.45); color: #6ee7b7; }
+    .vps-mini-btn.danger { border-color: rgba(229, 72, 77, 0.45); color: #fca5a5; }
+    .vps-mini-btn.warn { border-color: rgba(234, 179, 8, 0.45); color: #fde047; }
+
+    /* ======================== MOBILE & TABLET RESPONSIVE ======================== */
+    @media (max-width: 640px) {
+      .top-header, .kpi-ribbon, .nav-tabs, .view-section {
+        padding-inline: var(--space-4, 16px);
+      }
+      .vault-box {
+        padding: var(--space-6, 24px) var(--space-4, 16px);
+      }
+      .chibi-world-wrapper, .dag-container {
+        height: 460px;
+      }
+      .world-hud-top {
+        position: static;
+        padding: var(--space-3, 12px);
+        background: var(--bg-panel);
+      }
+      .live-telemetry-hud {
+        max-width: 100%;
+      }
+    }
+
+    /* ======================== TV 10-FOOT MODE (1920x1080) ======================== */
+    @media (min-width: 1700px) {
+      body {
+        font-size: var(--tv-text-min, 24px);
+      }
+      #vault-overlay {
+        padding: 5vh 5vw;
+      }
+      .vault-box {
+        max-width: 720px;
+        padding: var(--space-12, 48px);
+      }
+      .vault-title {
+        font-size: var(--text-2xl, 32px);
+      }
+      .vault-sub {
+        font-size: var(--text-lg, 20px);
+        max-width: 52ch;
+      }
+      .v-badge {
+        font-size: 16px;
+        padding: var(--space-2, 8px) var(--space-3, 12px);
+      }
+      .vault-input, .vault-btn {
+        min-height: 60px;
+        font-size: 20px;
+      }
+      .vault-home-link {
+        min-height: 56px;
+        font-size: 20px;
+        padding: var(--space-3, 12px) var(--space-6, 24px);
+      }
+      .top-header, .kpi-ribbon, .nav-tabs, .view-section {
+        max-width: 1920px;
+        padding-inline: 5vw;
+      }
+      .action-btn, .tab-btn, .cam-btn, .vps-mini-btn {
+        min-height: 56px;
+        font-size: 20px;
+        padding: var(--space-3, 12px) var(--space-6, 24px);
+      }
+      .kpi-value, .vps-gauge-val {
+        font-size: var(--text-2xl, 32px);
+      }
+      .brand-meta, .kpi-sub, .station-role, .panel-title, .data-table {
+        font-size: 20px;
+      }
+      :where(a, button, input, select, .station-node, .chibi-roster-card):focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 3px;
+        transform: scale(1.03);
+      }
+    }
   </style>
 </head>
 <body class="vault-locked">
 
-  <!-- ==================== ANIME CYBER WARP TAB TRANSITION FX ==================== -->
-  <div id="tab-warp-fx"></div>
-  <div id="tab-warp-beam"></div>
-
   <!-- ==================== ZERO-TRUST VAULT LOCK OVERLAY ==================== -->
-  <div id="vault-overlay">
+  <div id="vault-overlay" role="dialog" aria-modal="true" aria-labelledby="vault-title-heading">
     <div class="vault-box">
-      <div class="vault-chibi-mascot">🤖</div>
-      <div class="vault-title">AI AGENT FACTORY 24/7 — COMMAND CENTER</div>
-      <div class="vault-sub">
-        Hệ thống Điều hành Đa Tác Nhân Tự Trị của <b>Nguyễn Tân Khanh</b><br/>
-        Bảo mật Zero-Trust PBKDF2-HMAC-SHA256 (310,000 vòng) • Zero-PII • HMAC Vault
+      <div class="vault-chibi-mascot" aria-hidden="true">
+        <svg class="ui-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/></svg>
       </div>
+      <h1 class="vault-title" id="vault-title-heading">AI AGENT FACTORY 24/7 — COMMAND CENTER</h1>
+      <p class="vault-sub" style="max-width:52ch;">
+        Hệ thống Điều hành Đa Tác Nhân Tự Trị của <b style="white-space:nowrap;">Nguyễn Tân Khanh</b><br/>
+        Bảo mật Zero-Trust PBKDF2-HMAC-SHA256 (310,000 vòng) • Zero-PII • HMAC Vault
+      </p>
       <div class="vault-badges">
         <span class="v-badge">PBKDF2 310K Rounds</span>
         <span class="v-badge">Zero-PII Sanitized</span>
@@ -1151,6 +1226,7 @@
         <span class="v-badge">Auto-Lock 15m</span>
       </div>
       <form id="login-form" onsubmit="handleVaultLogin(event)">
+        <label for="vault-password" class="sr-only">Mật khẩu mở khóa Trung tâm điều hành</label>
         <div class="vault-input-wrap">
           <input
             type="password"
@@ -1160,15 +1236,21 @@
             autocomplete="current-password"
             required
           />
-          <button type="button" class="vault-toggle-pw" onclick="togglePwVisibility()" title="Hiện/Ẩn mật khẩu">👁️</button>
+          <button type="button" class="vault-toggle-pw" id="toggle-pw-btn" onclick="togglePwVisibility()" title="Hiện/Ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu" aria-pressed="false">
+            <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
         </div>
         <button type="submit" class="vault-btn" id="login-submit-btn">
-          ✨ MỞ KHÓA NHÀ MÁY AI 3D CHIBI
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          <span id="login-submit-label">MỞ KHÓA NHÀ MÁY AI 3D CHIBI</span>
         </button>
       </form>
-      <div id="vault-error" class="vault-error"></div>
-      <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(56,189,248,0.16); display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-        <a href="https://vnpunchflix.pages.dev/" style="color:#93c5fd; text-decoration:none; font-size:12px; font-weight:700; padding:6px 12px; border-radius:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3);">🏠 Về Trang Tổng VNPunchFlix</a>
+      <div id="vault-error" class="vault-error" role="alert"></div>
+      <div class="vault-footer">
+        <a href="https://vnpunchflix.pages.dev/" class="vault-home-link">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Về Trang Tổng VNPunchFlix</span>
+        </a>
       </div>
     </div>
   </div>
@@ -1176,11 +1258,13 @@
   <!-- ==================== TOP COMMAND HEADER ==================== -->
   <header class="top-header">
     <div class="brand-group">
-      <div class="factory-core-icon">🏭</div>
+      <div class="factory-core-icon" aria-hidden="true">
+        <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+      </div>
       <div>
         <div class="brand-title">
-          <span class="pulse-dot"></span>
-          AI AGENT FACTORY 24/7 — NGUYỄN TÂN KHANH
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>AI AGENT FACTORY 24/7 — NGUYỄN TÂN KHANH</span>
         </div>
         <div class="brand-meta" id="header-meta">
           Owner: Nguyễn Tân Khanh • Enterprise Zero-PII Command Center • <span id="live-clock-vn">--:--:-- UTC+7</span>
@@ -1189,29 +1273,34 @@
     </div>
 
     <div class="header-actions">
-      <button class="action-btn pink" onclick="triggerChibiOverdrive()">
-        ⚡ Overdrive 3x
+      <button type="button" class="action-btn accent" onclick="triggerChibiOverdrive()">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Overdrive 3x</span>
       </button>
-      <button class="action-btn emerald" onclick="triggerFactoryAction('heal_daemons')">
-        🛡️ Kiểm Tra & Tự Hồi Sinh 24/7
+      <button type="button" class="action-btn emerald" onclick="triggerFactoryAction('heal_daemons')">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        <span>Kiểm Tra & Tự Hồi Sinh 24/7</span>
       </button>
-      <button class="action-btn" onclick="triggerFactoryAction('ping_ai_routers')">
-        📡 Ping OmniRoute & 9Router
+      <button type="button" class="action-btn" onclick="triggerFactoryAction('ping_ai_routers')">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Ping OmniRoute & 9Router</span>
       </button>
-      <button class="action-btn" onclick="triggerFactoryAction('sync_fnb_orders')">
-        🍱 Đồng Bộ Hệ Thống F&B
+      <button type="button" class="action-btn" onclick="triggerFactoryAction('sync_fnb_orders')">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span>Đồng Bộ Hệ Thống F&B</span>
       </button>
-      <button class="action-btn danger" onclick="handleLogout(true)" title="Phím tắt: Alt + L">
-        🔒 KHÓA VAULT (Alt+L)
+      <button type="button" class="action-btn danger" onclick="handleLogout(true)" title="Phím tắt: Alt + L">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>KHÓA VAULT (Alt+L)</span>
       </button>
     </div>
   </header>
 
   <!-- ==================== REAL-TIME KPI RIBBON ==================== -->
-  <section class="kpi-ribbon">
+  <section class="kpi-ribbon" aria-label="Tóm tắt chỉ số hệ thống">
     <div class="kpi-card">
       <div class="kpi-label">
-        <span>🤖 HERMES GATEWAY & WEB UI</span>
+        <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg> HERMES GATEWAY & WEB UI</span>
         <span id="kpi-hermes-badge" class="status-pill ok">ONLINE</span>
       </div>
       <div class="kpi-value" id="kpi-hermes-val">LOCKED</div>
@@ -1220,7 +1309,7 @@
 
     <div class="kpi-card">
       <div class="kpi-label">
-        <span>📈 XƯỞNG TRADE FUTURES</span>
+        <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg> XƯỞNG TRADE FUTURES</span>
         <span id="kpi-trade-badge" class="status-pill ok">PROTECTED</span>
       </div>
       <div class="kpi-value" id="kpi-trade-pnl" style="color: var(--emerald);">LOCKED</div>
@@ -1229,7 +1318,7 @@
 
     <div class="kpi-card">
       <div class="kpi-label">
-        <span>⚡ AI GATEWAY LIVE</span>
+        <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg> AI GATEWAY LIVE</span>
         <span id="kpi-router-badge" class="status-pill ok">CLOUD ACTIVE</span>
       </div>
       <div class="kpi-value" id="kpi-router-val">Đang đồng bộ...</div>
@@ -1238,7 +1327,7 @@
 
     <div class="kpi-card">
       <div class="kpi-label">
-        <span>🌐 HỆ SINH THÁI WEB & F&B</span>
+        <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> HỆ SINH THÁI WEB & F&B</span>
         <span id="kpi-fnb-badge" class="status-pill ok">24/7 LIVE</span>
       </div>
       <div class="kpi-value" id="kpi-fnb-orders">Đang đồng bộ...</div>
@@ -1247,7 +1336,7 @@
 
     <div class="kpi-card">
       <div class="kpi-label">
-        <span>🖥️ VPS SINGAPORE 24/7</span>
+        <span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg> VPS SINGAPORE 24/7</span>
         <span id="kpi-mode-badge" class="status-pill ok">ZERO-TRUST</span>
       </div>
       <div class="kpi-value" id="kpi-sec-val">Đang đo live...</div>
@@ -1256,46 +1345,56 @@
   </section>
 
   <!-- ==================== NAVIGATION TABS ==================== -->
-  <nav class="nav-tabs">
-    <button class="tab-btn active" data-view="chibi3d" onclick="switchTab('chibi3d', this)">
-      🎮 1. TRUNG TÂM 3D CHIBI LIVE (12 AGENTS)
+  <nav class="nav-tabs" aria-label="Chuyển đổi góc nhìn hệ thống">
+    <button type="button" class="tab-btn active" data-view="chibi3d" onclick="switchTab('chibi3d', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>1. TRUNG TÂM 3D CHIBI LIVE (12 AGENTS)</span>
     </button>
-    <button class="tab-btn" data-view="floor" onclick="switchTab('floor', this)">
-      🏭 2. DÂY CHUYỀN HỆ THỐNG 2.5D & LOGS
+    <button type="button" class="tab-btn" data-view="floor" onclick="switchTab('floor', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg>
+      <span>2. DÂY CHUYỀN HỆ THỐNG 2.5D & LOGS</span>
     </button>
-    <button class="tab-btn" data-view="dag" onclick="switchTab('dag', this)">
-      🕸️ 3. KIẾN TRÚC MẠCH NODE DAG LIVE
+    <button type="button" class="tab-btn" data-view="dag" onclick="switchTab('dag', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+      <span>3. KIẾN TRÚC MẠCH NODE DAG LIVE</span>
     </button>
-    <button class="tab-btn" data-view="trade" onclick="switchTab('trade', this)">
-      📈 4. XƯỞNG CRYPTO FUTURES 24/7
+    <button type="button" class="tab-btn" data-view="trade" onclick="switchTab('trade', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+      <span>4. XƯỞNG CRYPTO FUTURES 24/7</span>
     </button>
-    <button class="tab-btn" data-view="fnb" onclick="switchTab('fnb', this)">
-      🍱 5. HỆ SINH THÁI F&B, 3D ARCH & 9 AGENCY
+    <button type="button" class="tab-btn" data-view="fnb" onclick="switchTab('fnb', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/><path d="M12 3v6"/></svg>
+      <span>5. HỆ SINH THÁI F&B, 3D ARCH & 9 AGENCY</span>
     </button>
-    <button class="tab-btn" data-view="security" onclick="switchTab('security', this)">
-      🛡️ 6. BẢO MẬT ZERO-TRUST & AUDIT
+    <button type="button" class="tab-btn" data-view="security" onclick="switchTab('security', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <span>6. BẢO MẬT ZERO-TRUST & AUDIT</span>
     </button>
-    <button class="tab-btn" data-view="vps" onclick="switchTab('vps', this)">
-      🖥️ 7. QUẢN LÝ PC ẢO (VPS SINGAPORE 24/7)
+    <button type="button" class="tab-btn" data-view="vps" onclick="switchTab('vps', this)">
+      <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
+      <span>7. QUẢN LÝ PC ẢO (VPS SINGAPORE 24/7)</span>
     </button>
   </nav>
 
-  <!-- ==================== VIEW 1: 3D ANIME CHIBI FACTORY SIMULATION ==================== -->
+  <!-- ==================== VIEW 1: 3D CHIBI FACTORY SIMULATION ==================== -->
   <section id="view-chibi3d" class="view-section active">
     <div class="live-matrix-strip" id="live-matrix-strip"></div>
 
     <div class="chibi-world-wrapper" id="chibi-world-wrapper">
       <div class="world-hud-top">
         <div class="world-hud-box">
-          <span style="font-size:12px; font-weight:800; color:var(--cyan);">🎥 CAMERA 3D:</span>
-          <button class="cam-btn active" onclick="setCameraPreset('overview', this)">🌐 Toàn Cảnh</button>
-          <button class="cam-btn" onclick="setCameraPreset('power', this)">⚡ OmniRoute & Gemini 3</button>
-          <button class="cam-btn" onclick="setCameraPreset('hermes', this)">👑 Hermes & Cowork</button>
-          <button class="cam-btn" onclick="setCameraPreset('trade', this)">📈 Trade v11.0</button>
-          <button class="cam-btn" onclick="setCameraPreset('fnb', this)">🍱 F&B & 3D Arch</button>
+          <span style="font-size:12px; font-weight:600; color:var(--cyan); display:inline-flex; align-items:center; gap:6px;">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            CAMERA 3D:
+          </span>
+          <button type="button" class="cam-btn active" onclick="setCameraPreset('overview', this)">Toàn Cảnh</button>
+          <button type="button" class="cam-btn" onclick="setCameraPreset('power', this)">OmniRoute & Gemini 3</button>
+          <button type="button" class="cam-btn" onclick="setCameraPreset('hermes', this)">Hermes & Cowork</button>
+          <button type="button" class="cam-btn" onclick="setCameraPreset('trade', this)">Trade v11.0</button>
+          <button type="button" class="cam-btn" onclick="setCameraPreset('fnb', this)">F&B & 3D Arch</button>
         </div>
         <div class="world-hud-box">
-          <span style="font-family:var(--font-mono); font-size:11px; color:#93c5fd;">
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-secondary);">
             Kéo xoay 360° • Cuộn Zoom • Nhấp Chibi để Follow
           </span>
         </div>
@@ -1315,44 +1414,52 @@
           </div>
         </div>
         <div class="security-shield-hud">
-          <span>🛡️ ZERO-PII • PBKDF2-310K • HMAC VAULT</span>
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          <span>ZERO-PII • PBKDF2-310K • HMAC VAULT</span>
         </div>
       </div>
     </div>
 
-    <div style="margin-bottom:8px; font-size:13px; font-weight:800; color:var(--cyan); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <span>🎎 ĐỘI NGŨ 12 AI AGENTS 3D CHIBI ĐANG VẬN HÀNH TRỰC TIẾP (NHẤP ĐỂ CAMERA THEO DÕI):</span>
-      <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--emerald);" id="last-sync-time">Đang đồng bộ...</span>
+    <div style="margin-bottom:10px; font-size:13px; font-weight:600; color:var(--cyan); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>ĐỘI NGŨ 12 AI AGENTS 3D CHIBI ĐANG VẬN HÀNH TRỰC TIẾP (NHẤP ĐỂ CAMERA THEO DÕI):</span>
+      <span style="font-family:var(--font-mono); font-size:12px; color:var(--emerald);" id="last-sync-time">Đang đồng bộ...</span>
     </div>
     <div class="chibi-roster-bar" id="chibi-roster-bar"></div>
   </section>
 
-  <!-- ==================== VIEW 2: 2.5D CYBER-FACTORY CONVEYOR FLOOR ==================== -->
+  <!-- ==================== VIEW 2: 2.5D CONVEYOR FLOOR ==================== -->
   <main id="view-floor" class="view-section">
     <div class="factory-banner">
       <div>
-        <div style="font-size: 15px; font-weight: 800; color: var(--cyan);">
-          ⚙️ DÂY CHUYỀN BĂNG CHUYỀN 2.5D & TRẠM MÁY VI MẠCH (AGENTVERSE / CHATDEV / LANGGRAPH STUDIO)
-        </div>
-        <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">
-          Mỗi trạm máy hiển thị tiến trình thật đang chạy trên máy chủ của anh Khánh. Nhấp vào bất kỳ Trạm Máy nào để mở <b>Bản Vẽ Vi Mạch & Nhật Ký Trực Tiếp</b>.
-        </div>
+        <h2 style="font-size: 16px; font-weight: 600; color: var(--text-main); display:flex; align-items:center; gap:8px;">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg>
+          <span>DÂY CHUYỀN BĂNG CHUYỀN 2.5D & TRẠM MÁY VI MẠCH (AGENTVERSE / CHATDEV / LANGGRAPH STUDIO)</span>
+        </h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 70ch;">
+          Mỗi trạm máy hiển thị tiến trình thật đang chạy trên máy chủ của anh Khánh. Nhấp vào bất kỳ Trạm Máy nào để mở Bản Vẽ Vi Mạch & Nhật Ký Trực Tiếp.
+        </p>
       </div>
     </div>
 
     <div class="conveyor-pipeline-grid" id="factory-lines-container"></div>
 
-    <div class="two-col-grid" style="margin-top: 22px;">
+    <div class="two-col-grid" style="margin-top: 24px;">
       <div class="panel-card">
         <div class="panel-title">
-          <span>📟 LUỒNG NHẬT KÝ TRUNG TÂM HERMES AGENT (`agent.log`)</span>
+          <span>
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            LUỒNG NHẬT KÝ TRUNG TÂM HERMES AGENT (`agent.log`)
+          </span>
           <span class="status-pill ok">REAL-TIME</span>
         </div>
         <div class="terminal-box" id="floor-hermes-terminal">Đang tải luồng log...</div>
       </div>
       <div class="panel-card">
         <div class="panel-title">
-          <span>📟 LUỒNG NHẬT KÝ XƯỞNG TRADE FUTURES (`wave_trend_news_bot.log`)</span>
+          <span>
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            LUỒNG NHẬT KÝ XƯỞNG TRADE FUTURES (`wave_trend_news_bot.log`)
+          </span>
           <span class="status-pill ok">10S LOOP</span>
         </div>
         <div class="terminal-box" id="floor-trade-terminal">Đang tải luồng log...</div>
@@ -1364,25 +1471,29 @@
   <section id="view-dag" class="view-section">
     <div class="factory-banner">
       <div>
-        <div style="font-size: 15px; font-weight: 800; color: var(--cyan);">
-          🕸️ SƠ ĐỒ MẠCH ĐIỆN TỬ MULTI-AGENT DAG (16 NODES • 18 LUỒNG XUNG BEZIER)
-        </div>
-        <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">
-          Các hạt xung năng lượng chạy dọc dây dẫn thể hiện luồng gọi API từ Google Cloud / OmniRoute / Nous ➔ Hermes Gateway ➔ Trade Bot & 3 Quán F&B. Nhấp vào từng Node để xem chi tiết!
-        </div>
+        <h2 style="font-size: 16px; font-weight: 600; color: var(--text-main); display:flex; align-items:center; gap:8px;">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+          <span>SƠ ĐỒ MẠCH ĐIỆN TỬ MULTI-AGENT DAG (16 NODES • 18 LUỒNG XUNG BEZIER)</span>
+        </h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 70ch;">
+          Các hạt xung năng lượng chạy dọc dây dẫn thể hiện luồng gọi API từ Google Cloud / OmniRoute / Nous → Hermes Gateway → Trade Bot & 3 Quán F&B. Nhấp vào từng Node để xem chi tiết.
+        </p>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="action-btn emerald" onclick="boostDagParticles()">⚡ Bơm Xung Tín Hiệu Cao Tốc</button>
+        <button type="button" class="action-btn emerald" onclick="boostDagParticles()">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Bơm Xung Tín Hiệu Cao Tốc</span>
+        </button>
       </div>
     </div>
 
     <div class="dag-container">
       <div class="dag-legend">
-        <div class="legend-item"><span class="legend-dot" style="background:#00f2fe;"></span> Nguồn AI & Cloud</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#a855f7;"></span> Bộ Định Tuyến (OmniRoute/9Router)</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Hermes Core & Cowork Swarm</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Dây Chuyền Trade Futures v11.0</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#f43f5e;"></span> 3 Quán F&B & 9 Agency</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span> Nguồn AI & Cloud</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#818cf8;"></span> Bộ Định Tuyến (OmniRoute/9Router)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#4cc38a;"></span> Hermes Core & Cowork Swarm</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#eab308;"></span> Dây Chuyền Trade Futures v11.0</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e5484d;"></span> 3 Quán F&B & 9 Agency</div>
       </div>
       <canvas id="dag-canvas"></canvas>
     </div>
@@ -1395,26 +1506,34 @@
     <div class="two-col-grid">
       <div class="panel-card">
         <div class="panel-title">
-          <span>💼 DANH MỤC TÀI KHOẢN BINANCE FUTURES (ĐÃ MÃ HÓA KEY)</span>
+          <span>
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            DANH MỤC TÀI KHOẢN BINANCE FUTURES (ĐÃ MÃ HÓA KEY)
+          </span>
           <span class="status-pill ok">MULTI-ACCOUNT</span>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Tài khoản</th>
-              <th>API Key (Masked)</th>
-              <th>PnL Hôm Nay</th>
-              <th>Số Lệnh</th>
-              <th>Circuit Breaker</th>
-            </tr>
-          </thead>
-          <tbody id="trade-accounts-tbody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tài khoản</th>
+                <th>API Key (Masked)</th>
+                <th>PnL Hôm Nay</th>
+                <th>Số Lệnh</th>
+                <th>Circuit Breaker</th>
+              </tr>
+            </thead>
+            <tbody id="trade-accounts-tbody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="panel-card">
         <div class="panel-title">
-          <span>🧠 BỘ NHỚ TỰ HỌC CHỐNG LỖ (`SelfLearningEngine` • `trade_lessons.json`)</span>
+          <span>
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+            BỘ NHỚ TỰ HỌC CHỐNG LỖ (`SelfLearningEngine` • `trade_lessons.json`)
+          </span>
           <span class="status-pill warn" id="trade-lessons-count">23 Bài Học</span>
         </div>
         <div id="trade-lessons-list" style="display:flex; flex-direction:column; gap:10px; max-height:260px; overflow-y:auto;"></div>
@@ -1423,23 +1542,28 @@
 
     <div class="panel-card">
       <div class="panel-title">
-        <span>📜 LỊCH SỬ KHỚP LỆNH & ĐỐI SOÁT GẦN NHẤT (`trade_history.json`)</span>
+        <span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+          LỊCH SỬ KHỚP LỆNH & ĐỐI SOÁT GẦN NHẤT (`trade_history.json`)
+        </span>
       </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Thời gian</th>
-            <th>Cặp Coin</th>
-            <th>Chiều</th>
-            <th>Giá Vào ➔ Ra</th>
-            <th>PnL (USDT)</th>
-            <th>ROI (%)</th>
-            <th>Lý do đóng</th>
-            <th>Bối cảnh (1H / WT1 / Flow / F&G)</th>
-          </tr>
-        </thead>
-        <tbody id="trade-history-tbody"></tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Cặp Coin</th>
+              <th>Chiều</th>
+              <th>Giá Vào → Ra</th>
+              <th>PnL (USDT)</th>
+              <th>ROI (%)</th>
+              <th>Lý do đóng</th>
+              <th>Bối cảnh (1H / WT1 / Flow / F&G)</th>
+            </tr>
+          </thead>
+          <tbody id="trade-history-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -1447,11 +1571,15 @@
   <section id="view-fnb" class="view-section">
     <div class="three-col-grid" id="fnb-stores-grid"></div>
 
-    <div class="panel-card" style="margin-bottom: 18px;">
+    <div class="panel-card" style="margin-bottom: 16px;">
       <div class="panel-title">
-        <span>🤖 ĐỘI NGŨ 9 AGENCY AI TINH HOA VẬN HÀNH 3 QUÁN 24/7</span>
+        <span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          ĐỘI NGŨ 9 AGENCY AI TINH HOA VẬN HÀNH 3 QUÁN 24/7
+        </span>
         <a href="http://localhost:8088/index.html" target="_blank" rel="noopener noreferrer" class="action-btn emerald" style="text-decoration:none;">
-          🎮 Mở Văn Phòng Ảo 3D (Port 8088) ↗
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          <span>Mở Văn Phòng Ảo 3D (Port 8088)</span>
         </a>
       </div>
       <div class="three-col-grid" id="fnb-agencies-grid" style="margin-bottom:0;"></div>
@@ -1463,51 +1591,67 @@
     <div class="two-col-grid">
       <div class="panel-card">
         <div class="panel-title">
-          <span>🛡️ KIẾN TRÚC PHÒNG THỦ ZERO-TRUST & OWASP TOP 10</span>
+          <span>
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            KIẾN TRÚC PHÒNG THỦ ZERO-TRUST & OWASP TOP 10
+          </span>
           <span class="status-pill ok">MAXIMUM SECURITY</span>
         </div>
-        <table class="data-table" id="security-specs-table"></table>
+        <div class="table-scroll">
+          <table class="data-table" id="security-specs-table"></table>
+        </div>
       </div>
 
       <div class="panel-card">
         <div class="panel-title">
-          <span>⏰ DANH SÁCH ROBOT WATCHDOG & CRONJOB ĐANG CHẠY (`jobs.json`)</span>
+          <span>
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            DANH SÁCH ROBOT WATCHDOG & CRONJOB ĐANG CHẠY (`jobs.json`)
+          </span>
           <span class="status-pill ok">AUTO-HEALING</span>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Mã Job</th>
-              <th>Tên Nhiệm Vụ</th>
-              <th>Lịch Chạy</th>
-              <th>Hoàn Thành</th>
-              <th>Trạng Thái</th>
-            </tr>
-          </thead>
-          <tbody id="cron-jobs-tbody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mã Job</th>
+                <th>Tên Nhiệm Vụ</th>
+                <th>Lịch Chạy</th>
+                <th>Hoàn Thành</th>
+                <th>Trạng Thái</th>
+              </tr>
+            </thead>
+            <tbody id="cron-jobs-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
     <div class="panel-card">
       <div class="panel-title">
-        <span>📋 NHẬT KÝ KIỂM TOÁN BẢO MẬT (`security_audit.log`)</span>
-        <button class="action-btn danger" onclick="triggerFactoryAction('panic_lock')">
-          🚨 THU HỒI TOÀN BỘ PHIÊN (PANIC REVOKE)
+        <span>
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          NHẬT KÝ KIỂM TOÁN BẢO MẬT (`security_audit.log`)
+        </span>
+        <button type="button" class="action-btn danger" onclick="triggerFactoryAction('panic_lock')">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>THU HỒI TOÀN BỘ PHIÊN (PANIC REVOKE)</span>
         </button>
       </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Thời gian</th>
-            <th>Mức độ</th>
-            <th>Sự kiện</th>
-            <th>Địa chỉ IP</th>
-            <th>Chi tiết</th>
-          </tr>
-        </thead>
-        <tbody id="security-audit-tbody"></tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Mức độ</th>
+              <th>Sự kiện</th>
+              <th>Địa chỉ IP</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="security-audit-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -1515,22 +1659,25 @@
   <section id="view-vps" class="view-section">
     <div class="factory-banner" style="flex-wrap:wrap; gap:12px;">
       <div>
-        <div style="font-size: 16px; font-weight: 800; color: var(--cyan);" id="vps-host-title">
-          🖥️ TRÌNH QUẢN LÝ PC ẢO 24/7 — GOOGLE CLOUD SINGAPORE (ai-agent-factory-vm-247)
-        </div>
-        <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;" id="vps-host-meta">
+        <h2 style="font-size: 16px; font-weight: 600; color: var(--text-main);" id="vps-host-title">
+          TRÌNH QUẢN LÝ PC ẢO 24/7 — GOOGLE CLOUD SINGAPORE (ai-agent-factory-vm-247)
+        </h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 70ch;" id="vps-host-meta">
           Khu vực: asia-southeast1-a • IP Tĩnh: 136.85.54.204 • Dự phòng tự động Cloud ⇄ PC đang bật
-        </div>
+        </p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button class="action-btn emerald" onclick="triggerFactoryAction('heal_daemons')">
-          ⚡ Tự Hồi Sinh 6 Dịch Vụ
+        <button type="button" class="action-btn emerald" onclick="triggerFactoryAction('heal_daemons')">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Tự Hồi Sinh 6 Dịch Vụ</span>
         </button>
-        <button class="action-btn" onclick="triggerFactoryAction('vps_clean_cache')">
-          🧹 Dọn Cache & Log VPS
+        <button type="button" class="action-btn" onclick="triggerFactoryAction('vps_clean_cache')">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          <span>Dọn Cache & Log VPS</span>
         </button>
         <a href="https://console.cloud.google.com/compute/instances" target="_blank" rel="noopener noreferrer" class="action-btn" style="text-decoration:none;">
-          ☁️ Google Cloud Console ↗
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>Google Cloud Console</span>
         </a>
       </div>
     </div>
@@ -1538,50 +1685,50 @@
     <div class="vps-gauge-grid">
       <div class="vps-gauge-card">
         <div class="vps-gauge-head">
-          <span>⚡ TẢI CPU (LOAD AVERAGE)</span>
+          <span>TẢI CPU (LOAD AVERAGE)</span>
           <span class="status-pill ok" id="vps-cpu-cores">2 vCPU</span>
         </div>
         <div class="vps-gauge-val" id="vps-cpu-val">--%</div>
         <div class="vps-bar-track"><div class="vps-bar-fill" id="vps-cpu-bar" style="width:0%"></div></div>
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);" id="vps-load-sub">Load: -- / -- / --</div>
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);" id="vps-load-sub">Load: -- / -- / --</div>
       </div>
 
       <div class="vps-gauge-card">
         <div class="vps-gauge-head">
-          <span>🧠 BỘ NHỚ RAM VPS</span>
+          <span>BỘ NHỚ RAM VPS</span>
           <span class="status-pill ok" id="vps-ram-pct-pill">--%</span>
         </div>
         <div class="vps-gauge-val" id="vps-ram-val">-- / -- MB</div>
         <div class="vps-bar-track"><div class="vps-bar-fill" id="vps-ram-bar" style="width:0%"></div></div>
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);" id="vps-swap-sub">Swap chống OOM: -- / 2047 MB</div>
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);" id="vps-swap-sub">Swap chống OOM: -- / 2047 MB</div>
       </div>
 
       <div class="vps-gauge-card">
         <div class="vps-gauge-head">
-          <span>💾 Ổ CỨNG SSD (/)</span>
+          <span>Ổ CỨNG SSD (/)</span>
           <span class="status-pill ok" id="vps-disk-pct-pill">--%</span>
         </div>
         <div class="vps-gauge-val" id="vps-disk-val">-- / -- GB</div>
         <div class="vps-bar-track"><div class="vps-bar-fill" id="vps-disk-bar" style="width:0%"></div></div>
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);" id="vps-disk-sub">Còn trống: -- GB</div>
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);" id="vps-disk-sub">Còn trống: -- GB</div>
       </div>
 
       <div class="vps-gauge-card">
         <div class="vps-gauge-head">
-          <span>⏱️ THỜI GIAN CHẠY LIÊN TỤC</span>
+          <span>THỜI GIAN CHẠY LIÊN TỤC</span>
           <span class="status-pill ok">24/7 LIVE</span>
         </div>
         <div class="vps-gauge-val" id="vps-uptime-val">--</div>
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--emerald); margin-top:10px;" id="vps-os-sub">Ubuntu 24.04 LTS • systemd Auto-Heal</div>
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--emerald); margin-top:10px;" id="vps-os-sub">Ubuntu 24.04 LTS • systemd Auto-Heal</div>
       </div>
     </div>
 
-    <div class="panel-card" style="margin-bottom: 18px;">
+    <div class="panel-card" style="margin-bottom: 16px;">
       <div class="panel-title">
-        <span>🎛️ BẢNG ĐIỀU KHIỂN 6 DỊCH VỤ CHẠY 24/7 TRÊN PC ẢO (1-CLICK START / RESTART / STOP / LOG)</span>
+        <span>BẢNG ĐIỀU KHIỂN 6 DỊCH VỤ CHẠY 24/7 TRÊN PC ẢO (1-CLICK START / RESTART / STOP / LOG)</span>
         <span class="status-pill ok" id="vps-svc-summary">6/6 ACTIVE</span>
       </div>
-      <div style="overflow-x:auto;">
+      <div class="table-scroll">
         <table class="data-table">
           <thead>
             <tr>
@@ -1601,46 +1748,52 @@
     <div class="two-col-grid">
       <div class="panel-card">
         <div class="panel-title">
-          <span id="vps-log-title">📟 NHẬT KÝ TRỰC TIẾP DỊCH VỤ (NHẤP "XEM LOG" BÊN TRÊN)</span>
+          <span id="vps-log-title">NHẬT KÝ TRỰC TIẾP DỊCH VỤ (NHẤP "LOG" BÊN TRÊN)</span>
           <span class="status-pill ok">ZERO-PII LIVE</span>
         </div>
         <div class="terminal-box" id="vps-live-log-box" style="min-height:240px; max-height:320px;">
-          Chọn bất kỳ dịch vụ nào ở bảng trên và bấm "📄 Log" để xem nhật ký trực tiếp từ VPS Singapore...
+          Chọn bất kỳ dịch vụ nào ở bảng trên và bấm "Log" để xem nhật ký trực tiếp từ VPS Singapore...
         </div>
       </div>
 
       <div class="panel-card">
         <div class="panel-title">
-          <span>📊 TOP TIẾN TRÌNH ĐANG CHẠY TRÊN PC ẢO</span>
+          <span>TOP TIẾN TRÌNH ĐANG CHẠY TRÊN PC ẢO</span>
           <span class="status-pill ok">REAL-TIME</span>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>PID</th>
-              <th>Tiến trình</th>
-              <th>CPU%</th>
-              <th>RAM%</th>
-              <th>RSS (MB)</th>
-            </tr>
-          </thead>
-          <tbody id="vps-procs-tbody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Tiến trình</th>
+                <th>CPU%</th>
+                <th>RAM%</th>
+                <th>RSS (MB)</th>
+              </tr>
+            </thead>
+            <tbody id="vps-procs-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ==================== DEEP STATION INSPECTOR DRAWER ==================== -->
-  <aside id="inspector-drawer">
+  <aside id="inspector-drawer" aria-label="Chi tiết trạm máy">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-      <div style="font-size:16px; font-weight:800; color:var(--cyan);" id="insp-title">Chi Tiết Trạm Máy</div>
-      <button class="action-btn" onclick="closeInspector()">✕ Đóng</button>
+      <div style="font-size:16px; font-weight:600; color:var(--cyan);" id="insp-title">Chi Tiết Trạm Máy</div>
+      <button type="button" class="action-btn" onclick="closeInspector()">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Đóng</span>
+      </button>
     </div>
-    <div id="insp-body" style="font-size:13px; line-height:1.6; color:var(--text-main);"></div>
+    <div id="insp-body" style="font-size:14px; line-height:1.5; color:var(--text-main);"></div>
   </aside>
 
-  <div id="toast-bar" class="toast-bar"></div>
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
 
+  <script src="three.min.js"></script>
   <script>
     // ============================================================================
     // QUẢN LÝ XÁC THỰC KÉP:
@@ -1676,7 +1829,7 @@
       if (idleTimer) clearTimeout(idleTimer);
       if (!SESSION_TOKEN) return;
       idleTimer = setTimeout(() => {
-        if (SESSION_TOKEN) handleLogout(true, "🔒 Tự động khóa Vault sau 15 phút không hoạt động (Zero-Trust).");
+        if (SESSION_TOKEN) handleLogout(true, "Tự động khóa Vault sau 15 phút không hoạt động (Zero-Trust).");
       }, IDLE_LOCK_MS);
     }
     ["mousemove", "keydown", "click", "touchstart"].forEach(ev => {
@@ -1713,9 +1866,39 @@
       setTimeout(() => { el.style.display = "none"; }, 4200);
     }
 
+    const ICON_EYE_OPEN = `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const ICON_EYE_CLOSED = `<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>`;
+
+    function lucideStationSvg(kind, size = 16) {
+      const icons = {
+        cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+        zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+        cpu: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+        server: '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/>',
+        radio: '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+        shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+        chart: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+        store: '<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/><path d="M12 3v6"/>',
+        layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+        bot: '<rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/>',
+        rotate: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+        play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+        square: '<rect width="14" height="14" x="5" y="5" rx="2"/>',
+        file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>'
+      };
+      const body = icons[kind] || icons.cpu;
+      return `<svg class="ui-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    }
+
     function togglePwVisibility() {
       const inp = document.getElementById("vault-password");
-      inp.type = inp.type === "password" ? "text" : "password";
+      const btn = document.getElementById("toggle-pw-btn");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      if (btn) {
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+        btn.innerHTML = show ? ICON_EYE_CLOSED : ICON_EYE_OPEN;
+      }
     }
 
     function hexToBytes(hex) {
@@ -1834,18 +2017,19 @@
       const pwInput = document.getElementById("vault-password");
       const errBox = document.getElementById("vault-error");
       const btn = document.getElementById("login-submit-btn");
+      const btnLabel = document.getElementById("login-submit-label");
       const candidatePw = pwInput.value;
       errBox.style.display = "none";
 
       const bfState = getClientLockoutState();
       if (bfState.lockedUntil > Date.now()) {
         const rem = Math.ceil((bfState.lockedUntil - Date.now()) / 1000);
-        errBox.textContent = `🛡️ Đang tạm khóa bảo vệ Brute-Force. Vui lòng thử lại sau ${rem} giây.`;
+        errBox.textContent = `Đang tạm khóa bảo vệ Brute-Force. Vui lòng thử lại sau ${rem} giây.`;
         errBox.style.display = "block";
         return;
       }
 
-      btn.textContent = "⏳ ĐANG KIỂM ĐỊNH PBKDF2-SHA256 (310,000 VÒNG)...";
+      if (btnLabel) btnLabel.textContent = "ĐANG KIỂM ĐỊNH PBKDF2-SHA256 (310,000 VÒNG)...";
       btn.disabled = true;
 
       try {
@@ -1875,8 +2059,8 @@
               if (hudMode) hudMode.textContent = IS_GH_PAGES ? "LIVE GCP CLOUD 24/7 (SINGAPORE)" : "LIVE ENGINE :8099";
               document.getElementById("kpi-mode-badge").textContent = IS_GH_PAGES ? "GCP LIVE 24/7" : "ZERO-TRUST";
               showToast(IS_GH_PAGES
-                ? "🔓 Kết nối LIVE Google Cloud Singapore 24/7 thành công! Chào mừng Nguyễn Tân Khanh."
-                : "🔓 Xác thực Server-Side thành công! Chào mừng Nguyễn Tân Khanh.");
+                ? "Kết nối LIVE Google Cloud Singapore 24/7 thành công. Chào mừng Nguyễn Tân Khanh."
+                : "Xác thực Server-Side thành công. Chào mừng Nguyễn Tân Khanh.");
               resetIdleAutoLock();
               await fetchFactoryTelemetry();
               startPolling();
@@ -1905,7 +2089,7 @@
             document.getElementById("kpi-mode-badge").textContent = "CLOUD VAULT";
             const hudMode = document.getElementById("hud-mode-pill");
             if (hudMode) hudMode.textContent = "LIVE CLOUD TELEMETRY • ZERO-PII";
-            showToast("🔓 Giải mã WebCrypto PBKDF2 310K + HMAC thành công! Chào mừng Nguyễn Tân Khanh.");
+            showToast("Giải mã WebCrypto PBKDF2 310K + HMAC thành công. Chào mừng Nguyễn Tân Khanh.");
             resetIdleAutoLock();
             LATEST_DATA = res.data;
             renderAllViews(res.data);
@@ -1923,7 +2107,7 @@
         errBox.textContent = "Lỗi xác thực: " + err.message;
         errBox.style.display = "block";
       } finally {
-        btn.textContent = "✨ MỞ KHÓA NHÀ MÁY AI 3D CHIBI";
+        if (btnLabel) btnLabel.textContent = "MỞ KHÓA NHÀ MÁY AI 3D CHIBI";
         btn.disabled = false;
       }
     }
@@ -1947,7 +2131,7 @@
       if (liveTickerTimer) clearInterval(liveTickerTimer);
       document.getElementById("vault-overlay").classList.remove("hidden");
       document.body.classList.add("vault-locked");
-      if (showNotice) showToast(customMsg || "🔒 Đã khóa Nhà máy & hủy Token phiên làm việc.");
+      if (showNotice) showToast(customMsg || "Đã khóa Nhà máy & hủy Token phiên làm việc.");
     }
 
     window.addEventListener("keydown", (e) => {
@@ -1957,15 +2141,8 @@
       }
     });
 
-    // ==================== HIỆU ỨNG CHUYỂN TAB CYBER-ANIME WARP ====================
+    // ==================== CHUYỂN TAB GIAO DIỆN ====================
     function switchTab(tabId, btnEl) {
-      const fx = document.getElementById("tab-warp-fx");
-      const beam = document.getElementById("tab-warp-beam");
-      fx.classList.add("trigger");
-      beam.classList.remove("sweep");
-      void beam.offsetWidth;
-      beam.classList.add("sweep");
-      setTimeout(() => fx.classList.remove("trigger"), 320);
 
       document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1995,10 +2172,10 @@
           return;
         }
         triggerChibiOverdrive();
-        showToast("⚡ [GitHub Cloud Mode] Đã kích hoạt mô phỏng xung năng lượng trực tiếp trên Nhà máy 3D!");
+        showToast("[GitHub Cloud Mode] Đã kích hoạt mô phỏng xung năng lượng trực tiếp trên Nhà máy 3D.");
         return;
       }
-      showToast("⚙️ Đang thực thi lệnh điều khiển: " + action + "...");
+      showToast("Đang thực thi lệnh điều khiển: " + action + "...");
       try {
         const resp = await fetch(API_BASE + "/api/factory/action", {
           method: "POST",
@@ -2087,10 +2264,10 @@
     const CHIBI_BLUEPRINTS = [
       {
         id: "qwen4_brain",
-        name: "👑 Qwen4-Max-Sama",
+        name: "Qwen4-Max-Sama",
         role: "Não Bộ Trung Tâm (1M Context • Nous OAuth)",
-        emoji: "👑",
-        hairColor: 0x00f2fe,
+        code: "QW",
+        hairColor: 0x38bdf8,
         suitColor: 0x1e40af,
         accentColor: 0xfacc15,
         hatType: "crown",
@@ -2104,12 +2281,12 @@
       },
       {
         id: "alice_tele",
-        name: "🐱 AliceWordBot-Chan",
+        name: "AliceWordBot-Chan",
         role: "Hermes Gateway @alicewordbot & Web UI (:9119)",
-        emoji: "🐱",
+        code: "AW",
         hairColor: 0xf472b6,
         suitColor: 0xbe185d,
-        accentColor: 0x00f2fe,
+        accentColor: 0x38bdf8,
         hatType: "catears",
         bubble: "Solar-Mini4 (~1.38s) + 4 Fallbacks • Zero-Trust",
         waypoints: [
@@ -2120,12 +2297,12 @@
       },
       {
         id: "omniroute_chan",
-        name: "⚡ OmniRoute-Chan",
+        name: "OmniRoute-Chan",
         role: "Trạm Điện 595 Models & 45 Auto-Combos (:20129)",
-        emoji: "⚡",
+        code: "OM",
         hairColor: 0xa855f7,
         suitColor: 0x581c87,
-        accentColor: 0x00f2fe,
+        accentColor: 0x38bdf8,
         hatType: "twintails",
         bubble: "Cấp điện auto/fast & auto/coding + 3x GCP Keys",
         waypoints: [
@@ -2136,9 +2313,9 @@
       },
       {
         id: "rtk_caveman",
-        name: "🗜️ Caveman-Kun (RTK)",
+        name: "Caveman-Kun (RTK)",
         role: "Máy Nén Token 12 Tầng (Tiết kiệm 60-85% Token)",
-        emoji: "🗜️",
+        code: "RK",
         hairColor: 0x10b981,
         suitColor: 0x065f46,
         accentColor: 0xf59e0b,
@@ -2152,9 +2329,9 @@
       },
       {
         id: "deepseek_9router",
-        name: "🚀 DeepSeek-9Router",
+        name: "DeepSeek-9Router",
         role: "Động Cơ Phản Lực 9Router (:20128 • 511ms)",
-        emoji: "🚀",
+        code: "9R",
         hairColor: 0x38bdf8,
         suitColor: 0x0369a1,
         accentColor: 0x22d3ee,
@@ -2168,9 +2345,9 @@
       },
       {
         id: "solar_cowork",
-        name: "🤝 Solar-Mini4-Kun",
+        name: "Solar-Mini4-Kun",
         role: "Xưởng Phân Việc Cowork Subagent Delegation",
-        emoji: "🤝",
+        code: "SL",
         hairColor: 0xf97316,
         suitColor: 0x9a3412,
         accentColor: 0xfde047,
@@ -2184,9 +2361,9 @@
       },
       {
         id: "watchdog_bot",
-        name: "🛡️ Watchdog-Healer",
+        name: "Watchdog-Healer",
         role: "Robot Tuần Tra & Hồi Sinh 24/7 (3 Phút/Lần)",
-        emoji: "🛡️",
+        code: "WD",
         hairColor: 0xfacc15,
         suitColor: 0xca8a04,
         accentColor: 0x10b981,
@@ -2201,9 +2378,9 @@
       },
       {
         id: "rexapf_sniper",
-        name: "🎯 RexAPF WaveSniper",
+        name: "RexAPF WaveSniper",
         role: "Chuyên Gia Sóng 15m WaveTrend & 1H EMA (:49199)",
-        emoji: "🎯",
+        code: "RX",
         hairColor: 0xf43f5e,
         suitColor: 0x9f1239,
         accentColor: 0xfbbf24,
@@ -2217,9 +2394,9 @@
       },
       {
         id: "whale_detective",
-        name: "🐋 WhaleFlow-Tantei",
+        name: "WhaleFlow-Tantei",
         role: "Thám Tử Cá Voi On-Chain & Fear/Greed Engine",
-        emoji: "🐋",
+        code: "WF",
         hairColor: 0x60a5fa,
         suitColor: 0x1e3a8a,
         accentColor: 0x34d399,
@@ -2233,9 +2410,9 @@
       },
       {
         id: "gemini_arbiter",
-        name: "⚖️ Gemini-3-Arbiter",
+        name: "Gemini-3-Arbiter",
         role: "Trọng Tài Rủi Ro Gemini 3.1 Pro & SelfLearning Guard",
-        emoji: "⚖️",
+        code: "GA",
         hairColor: 0xe2e8f0,
         suitColor: 0x3b0764,
         accentColor: 0xfacc15,
@@ -2249,9 +2426,9 @@
       },
       {
         id: "tuyetmai_pos",
-        name: "☕ Tuyết Mai POS-Chan",
+        name: "Tuyết Mai POS-Chan",
         role: "Cloud Run 24/7 Watchdog & 4 Hệ Thống F&B POS",
-        emoji: "☕",
+        code: "TM",
         hairColor: 0xfb7185,
         suitColor: 0x831843,
         accentColor: 0xffffff,
@@ -2265,9 +2442,9 @@
       },
       {
         id: "baongoc_agency",
-        name: "🏛️ Arch3D & 9-Agency",
+        name: "Arch3D & 9-Agency",
         role: "Blender/SketchUp MCP + Gemini 3 Pro Image 4K & 9 Agency",
-        emoji: "🏛️",
+        code: "A3",
         hairColor: 0xc084fc,
         suitColor: 0x4c1d95,
         accentColor: 0xf472b6,
@@ -2631,11 +2808,19 @@
         const hexColor = "#" + bp.hairColor.toString(16).padStart(6, "0");
         tagEl.innerHTML = `
           <div class="chibi-tag-card" style="border-color:${hexColor};">
-            <div class="chibi-tag-name">${escapeHtml(bp.name)}</div>
+            <div class="chibi-tag-name"><span style="font-family:var(--font-mono); font-size:10px; padding:1px 5px; border-radius:4px; background:rgba(56,189,248,0.16); color:${hexColor};">${escapeHtml(bp.code)}</span> ${escapeHtml(bp.name)}</div>
             <div class="chibi-tag-bubble" id="chibi-bub-${bp.id}">${escapeHtml(bp.bubble)}</div>
           </div>
         `;
+        tagEl.setAttribute("role", "button");
+        tagEl.setAttribute("tabindex", "0");
         tagEl.addEventListener("click", () => focusOnChibi(bp.id));
+        tagEl.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            focusOnChibi(bp.id);
+          }
+        });
         labelsLayer.appendChild(tagEl);
 
         chibiAgents.push({
@@ -2662,19 +2847,19 @@
       bar.innerHTML = CHIBI_BLUEPRINTS.map(bp => {
         const hexColor = "#" + bp.hairColor.toString(16).padStart(6, "0");
         return `
-          <div class="chibi-roster-card" onclick="focusOnChibi('${bp.id}')">
-            <div class="chibi-avatar-circle" style="background:${hexColor}22; border-color:${hexColor};">
-              ${bp.emoji}
+          <button type="button" class="chibi-roster-card" onclick="focusOnChibi('${bp.id}')">
+            <div class="chibi-avatar-circle" style="background:${hexColor}22; border-color:${hexColor}; color:${hexColor};">
+              ${escapeHtml(bp.code)}
             </div>
-            <div style="overflow:hidden;">
-              <div style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            <div style="overflow:hidden; min-width:0;">
+              <div style="font-size:13px; font-weight:600; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 ${escapeHtml(bp.name)}
               </div>
-              <div style="font-size:10.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              <div style="font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 ${escapeHtml(bp.role)}
               </div>
             </div>
-          </div>
+          </button>
         `;
       }).join("");
     }
@@ -2685,7 +2870,7 @@
       if (found) {
         camGoalRadius = 14;
         camGoalPhi = 0.82;
-        showToast(`🎥 Đang đi theo nhân vật 3D Chibi: ${found.bp.name} (${found.bp.role})`);
+        showToast(`Đang đi theo nhân vật 3D Chibi: ${found.bp.name} (${found.bp.role})`);
         openInspector(
           found.bp.name,
           found.bp.role,
@@ -2730,7 +2915,7 @@
 
     function triggerChibiOverdrive() {
       chibiSpeedMult = 2.8;
-      showToast("💃 Chibi Overdrive Kích Hoạt! 12 Nhân vật AI tăng tốc 300% công suất!");
+      showToast("Chibi Overdrive đã kích hoạt: 12 AI Agents tăng tốc 300% công suất.");
       setTimeout(() => { chibiSpeedMult = 1.0; }, 6000);
     }
 
@@ -2894,7 +3079,7 @@
     // CẬP NHẬT DỮ LIỆU THỜI GIAN THỰC LÊN TOÀN BỘ 6 TAB & BONG BÓNG CHIBI 3D
     // ============================================================================
     function renderAllViews(d) {
-      document.getElementById("last-sync-time").textContent = "⏱️ Live Sync: " + (d.timestamp || "");
+      document.getElementById("last-sync-time").textContent = "Live Sync: " + (d.timestamp || "");
 
       const hm = d.hermes || {};
       const tr = d.trade_factory || {};
@@ -3055,7 +3240,7 @@
     function renderVpsView(vpc) {
       if (!vpc || !vpc.host_label) return;
       const titleEl = document.getElementById("vps-host-title");
-      if (titleEl) titleEl.textContent = `🖥️ TRÌNH QUẢN LÝ PC ẢO 24/7 — ${vpc.host_label}`;
+      if (titleEl) titleEl.textContent = `TRÌNH QUẢN LÝ PC ẢO 24/7 — ${vpc.host_label}`;
       const metaEl = document.getElementById("vps-host-meta");
       if (metaEl) metaEl.textContent = `${vpc.region || "Singapore"} • ${vpc.ip_display || "136.85.54.204"} • Active-Standby Failover Ready`;
 
@@ -3106,11 +3291,11 @@
             <td style="font-family:var(--font-mono); font-size:11.5px;">PID ${s.pid || 0} • ${s.restarts || 0} rst</td>
             <td style="font-family:var(--font-mono); font-size:11.5px;">${s.mem_mb || 0} MB</td>
             <td>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button class="vps-mini-btn warn" onclick="controlVpsService('${escapeHtml(s.id)}','restart')">🔄 Restart</button>
-                <button class="vps-mini-btn ok" onclick="controlVpsService('${escapeHtml(s.id)}','start')">▶ Start</button>
-                <button class="vps-mini-btn danger" onclick="controlVpsService('${escapeHtml(s.id)}','stop')">⏹ Stop</button>
-                <button class="vps-mini-btn" onclick="controlVpsService('${escapeHtml(s.id)}','logs')">📄 Log</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="vps-mini-btn warn" onclick="controlVpsService('${escapeHtml(s.id)}','restart')">${lucideStationSvg('rotate', 14)} Restart</button>
+                <button type="button" class="vps-mini-btn ok" onclick="controlVpsService('${escapeHtml(s.id)}','start')">${lucideStationSvg('play', 14)} Start</button>
+                <button type="button" class="vps-mini-btn danger" onclick="controlVpsService('${escapeHtml(s.id)}','stop')">${lucideStationSvg('square', 14)} Stop</button>
+                <button type="button" class="vps-mini-btn" onclick="controlVpsService('${escapeHtml(s.id)}','logs')">${lucideStationSvg('file', 14)} Log</button>
               </div>
             </td>
           </tr>
@@ -3133,11 +3318,11 @@
 
     async function controlVpsService(serviceId, op) {
       if (IS_STATIC_CLOUD_MODE) {
-        showToast("⚠️ Vui lòng kết nối trực tiếp VPS Singapore HTTPS để điều khiển dịch vụ!", true);
+        showToast("Vui lòng kết nối trực tiếp VPS Singapore HTTPS để điều khiển dịch vụ.", true);
         return;
       }
       if (op === "stop" && !confirm(`Bạn có chắc muốn DỪNG dịch vụ ${serviceId} trên VPS Singapore?`)) return;
-      showToast(`⚙️ Đang gửi lệnh ${op.toUpperCase()} tới ${serviceId}...`);
+      showToast(`Đang gửi lệnh ${op.toUpperCase()} tới ${serviceId}...`);
       try {
         const resp = await fetch(API_BASE + "/api/factory/action", {
           method: "POST",
@@ -3153,7 +3338,7 @@
         showToast(data.message || "Hoàn tất!", !data.ok);
         if (op === "logs" && data.ok) {
           const titleEl = document.getElementById("vps-log-title");
-          if (titleEl) titleEl.textContent = `📟 NHẬT KÝ TRỰC TIẾP: ${serviceId}.service (40 DÒNG MỚI NHẤT)`;
+          if (titleEl) titleEl.textContent = `NHẬT KÝ TRỰC TIẾP: ${serviceId}.service (40 DÒNG MỚI NHẤT)`;
           const box = document.getElementById("vps-live-log-box");
           if (box) {
             box.innerHTML = (data.logs || []).map(l => `<div class="terminal-line">${escapeHtml(l)}</div>`).join("") || "Chưa có dòng log nào.";
@@ -3210,7 +3395,7 @@
           stations: [
             {
               id: "st_gcp",
-              icon: "☁️",
+              icon: lucideStationSvg("cloud", 16),
               name: "Google Cloud & Gemini 3.x Pool",
               status: "ONLINE",
               role: "Gemini 3.x Paid Tier (gemini-3.1-pro-preview, gemini-3-pro-image) + 3x Free Tier Load-Balanced Pool",
@@ -3219,7 +3404,7 @@
             },
             {
               id: "st_omni",
-              icon: "⚡",
+              icon: lucideStationSvg("zap", 16),
               name: "OmniRoute v3.8.54 (:20129)",
               status: pp.omniroute?.online ? "ONLINE" : "OFFLINE",
               role: "595 Models • 48 Auto-Combos (trade-council, fnb-ops, dev-coding, auto/fast)",
@@ -3228,7 +3413,7 @@
             },
             {
               id: "st_rtk",
-              icon: "🗜️",
+              icon: lucideStationSvg("layers", 16),
               name: "Máy Nén Token RTK + Caveman",
               status: "ACTIVE",
               role: "12-Stage Token Compression Pipeline tích hợp trực tiếp trước mọi lệnh gọi LLM",
@@ -3237,7 +3422,7 @@
             },
             {
               id: "st_9router",
-              icon: "🚀",
+              icon: lucideStationSvg("cpu", 16),
               name: "9Router (:20128) & Nous OAuth",
               status: pp.nine_router?.online ? "ONLINE" : "OFFLINE",
               role: "Nous Portal (solar-mini4:free, qwen4-max:free, hy4-flash:free) + 9Router (deepseek-v4.1, gpt-5.6-luna)",
@@ -3253,7 +3438,7 @@
           stations: [
             {
               id: "st_tg_wa",
-              icon: "📲",
+              icon: lucideStationSvg("radio", 16),
               name: "Cổng Giao Tiếp Đa Kênh",
               status: hm.online ? "CONNECTED" : "CHECK",
               role: "Telegram Bot @alicewordbot (Zero-Trust Owner Whitelist: Nguyễn Tân Khanh) + WhatsApp Bridge",
@@ -3262,7 +3447,7 @@
             },
             {
               id: "st_main_brain",
-              icon: "🧠",
+              icon: lucideStationSvg("cpu", 16),
               name: "Não Bộ Chính (Solar-Mini4 + 4 Fallbacks)",
               status: "WORKING",
               role: "Primary: upstage/solar-mini4:free (~1.38s) -> qwen4-max -> hy4-flash -> auto/fast -> gemini-3.1-pro",
@@ -3271,7 +3456,7 @@
             },
             {
               id: "st_cowork",
-              icon: "🤝",
+              icon: lucideStationSvg("bot", 16),
               name: "Hermes Web Dashboard (:9119) & Swarm",
               status: hm.web_dashboard?.online ? "ONLINE :9119" : "READY",
               role: "Subagent Delegation Engine xử lý song song đa tác vụ + Giám sát Web Dashboard 24/7",
@@ -3280,7 +3465,7 @@
             },
             {
               id: "st_watchdog",
-              icon: "🛡️",
+              icon: lucideStationSvg("shield", 16),
               name: "Robot Tuần Tra Watchdog & Cloud Run",
               status: "GUARDING",
               role: `Đang chạy ${hm.stats?.active_cron_jobs || 5} Cronjobs + Google Cloud Run 24/7 Watchdog (asia-southeast1)`,
@@ -3296,7 +3481,7 @@
           stations: [
             {
               id: "st_wave",
-              icon: "📊",
+              icon: lucideStationSvg("chart", 16),
               name: "Trạm 1: TechnicalWaveAgent",
               status: tr.online ? "SCANNING" : "OFFLINE",
               role: "Quét song song đa luồng (ThreadPoolExecutor) 15m WaveTrend WT1/WT2 + 1H EMA34/89 & VWAP",
@@ -3305,7 +3490,7 @@
             },
             {
               id: "st_whale",
-              icon: "🐋",
+              icon: lucideStationSvg("radio", 16),
               name: "Trạm 2: WhaleFlow & News Engine",
               status: tr.online ? "ACTIVE" : "OFFLINE",
               role: "Theo dõi dòng tiền Cá Voi (Top Trader L/S, Taker Ratio, OI Delta Cache 45s) + Fear & Greed + RSS News",
@@ -3314,7 +3499,7 @@
             },
             {
               id: "st_selflearn",
-              icon: "🧬",
+              icon: lucideStationSvg("shield", 16),
               name: "Trạm 3: SelfLearning & Gemini Veto",
               status: "ENFORCING",
               role: `Đối chiếu ${tr.self_learning?.total_lessons || 23} luật chống lỗ tự suy luận + Trọng tài tối cao Gemini 3.1 Pro`,
@@ -3323,7 +3508,7 @@
             },
             {
               id: "st_binance",
-              icon: "💰",
+              icon: lucideStationSvg("server", 16),
               name: "Trạm 4: Multi-Vault Executor",
               status: tr.online ? "CONNECTED" : "OFFLINE",
               role: "Thực thi lệnh bảo mật đa tài khoản (AES-256 Encrypted Keys) & cảnh báo tức thì qua kênh riêng tư",
@@ -3339,7 +3524,7 @@
           stations: [
             {
               id: "st_cafe",
-              icon: "☕",
+              icon: lucideStationSvg("store", 16),
               name: "Cafe Ăn Vặt Trạm Khởi Nghiệp",
               status: "ACTIVE",
               role: "Hệ thống POS & Cloud Sheets đồng bộ tự động 24/7 • Cà Phê Muối, Bạc Xỉu, Ăn Vặt",
@@ -3348,7 +3533,7 @@
             },
             {
               id: "st_comtam",
-              icon: "🍖",
+              icon: lucideStationSvg("store", 16),
               name: "Cơm Tấm Sườn Nướng Than Hoa",
               status: "ACTIVE",
               role: "Trạm Khởi Nghiệp Cơm Tấm Sườn Bì Chả & Suất Gymer • Web App & GAS POS (OWASP Protected)",
@@ -3357,7 +3542,7 @@
             },
             {
               id: "st_7a_sammix",
-              icon: "🥤",
+              icon: lucideStationSvg("store", 16),
               name: "Food Station 7A & Sâm Mix Healthy",
               status: "ACTIVE",
               role: "Fast Food (<90s) & Trạm Nước Sâm Mix Healthy • Cloud Run Watchdog 24/7",
@@ -3366,7 +3551,7 @@
             },
             {
               id: "st_9agency",
-              icon: "🏛️",
+              icon: lucideStationSvg("layers", 16),
               name: "3D Arch CAD MCP & 9 Agency AI",
               status: "LIVE STUDIO",
               role: "AutoCAD 2D DXF -> Blender 4.5.10 LTS / SketchUp MCP -> Gemini 3 Pro Image 4K + 9 Chuyên gia AI",
@@ -3386,11 +3571,10 @@
           </div>
           <div class="stations-track">
             ${line.stations.map(st => `
-              <div class="station-node" onclick='openInspector(${JSON.stringify(st.name)}, ${JSON.stringify(st.role)}, ${JSON.stringify(st.detail)})'>
+              <button type="button" class="station-node" onclick='openInspector(${JSON.stringify(st.name)}, ${JSON.stringify(st.role)}, ${JSON.stringify(st.detail)})'>
                 <div class="station-top">
                   <div class="station-icon-wrap">
-                    <span class="gear-spin">⚙️</span>
-                    <span style="font-size:18px;">${st.icon}</span>
+                    ${st.icon}
                     <span class="station-name">${escapeHtml(st.name)}</span>
                   </div>
                   <span class="status-pill ${st.status.includes('OFFLINE') ? 'err' : 'ok'}">${escapeHtml(st.status)}</span>
@@ -3398,7 +3582,7 @@
                 <div class="station-role">${escapeHtml(st.role)}</div>
                 <div class="station-bubble" title="${escapeHtml(st.bubble)}">▸ ${escapeHtml(st.bubble)}</div>
                 <div class="conveyor-belt-bar"><div class="conveyor-belt-fill"></div></div>
-              </div>
+              </button>
             `).join("")}
           </div>
         </div>
@@ -3406,10 +3590,10 @@
     }
 
     function openInspector(title, role, detailText) {
-      document.getElementById("insp-title").textContent = "🔍 " + title;
+      document.getElementById("insp-title").textContent = title;
       document.getElementById("insp-body").innerHTML = `
         <div style="margin-bottom:12px; color:var(--text-muted);">${escapeHtml(role)}</div>
-        <div style="font-size:11.5px; font-weight:700; color:var(--cyan); margin-bottom:6px;">DỮ LIỆU VI MẠCH & TRẠNG THÁI TRỰC TIẾP:</div>
+        <div style="font-size:12px; font-weight:600; color:var(--cyan); margin-bottom:6px;">DỮ LIỆU VI MẠCH & TRẠNG THÁI TRỰC TIẾP:</div>
         <pre class="terminal-box" style="max-height:72vh; white-space:pre-wrap;">${escapeHtml(detailText)}</pre>
       `;
       document.getElementById("inspector-drawer").classList.add("open");
@@ -3423,7 +3607,7 @@
       const coinsGrid = document.getElementById("trade-coins-cards");
       const coins = (tr.coins && tr.coins.length) ? tr.coins : [];
       if (!coins.length) {
-        coinsGrid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; color:var(--text-muted); text-align:center;">⏳ Đang chờ chu kỳ quét 10s tiếp theo từ RexAPF Trade Bot v13.0...</div>`;
+        coinsGrid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; color:var(--text-muted); text-align:center;">Đang chờ chu kỳ quét 10s tiếp theo từ RexAPF Trade Bot v13.0...</div>`;
       } else {
         coinsGrid.innerHTML = coins.map(c => {
           const pillCls = c.trend_1h === "BULLISH" ? "ok" : (c.trend_1h === "BEARISH" ? "err" : "warn");
@@ -3431,7 +3615,7 @@
           return `
           <div class="panel-card">
             <div class="panel-title">
-              <span>🪙 ${escapeHtml(c.symbol)} ${c.price ? `<small style="color:var(--cyan); font-weight:700; margin-left:6px;">${escapeHtml(c.price)}</small>` : ""}</span>
+              <span>${lucideStationSvg("chart", 15)} ${escapeHtml(c.symbol)} ${c.price ? `<small style="color:var(--cyan); font-weight:600; margin-left:6px;">${escapeHtml(c.price)}</small>` : ""}</span>
               <span class="status-pill ${pillCls}">${escapeHtml(c.trend_1h)}</span>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-family:var(--font-mono); font-size:12px;">
@@ -3439,7 +3623,7 @@
               <div>Hội đồng: <b>${escapeHtml(c.flow_bias || c.wt1)}</b></div>
               <div>Fear & Greed: <b>${c.fng_val ?? "--"} (${escapeHtml(c.fng_label || "Live")})</b></div>
               <div>Tâm lý Tin: <b style="color:${Number(c.news_score || 0) >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${c.news_score ?? 0}</b></div>
-              <div style="grid-column:1/-1; color:var(--text-muted); font-size:11px;">⏱️ Quét lúc: <b style="color:var(--text-main);">${escapeHtml(c.updated_at || "Live")}</b>${c.council ? " • " + escapeHtml(c.council) : ""}</div>
+              <div style="grid-column:1/-1; color:var(--text-muted); font-size:11px;">Quét lúc: <b style="color:var(--text-main);">${escapeHtml(c.updated_at || "Live")}</b>${c.council ? " • " + escapeHtml(c.council) : ""}</div>
             </div>
           </div>`;
         }).join("");
@@ -3479,7 +3663,7 @@
             <td style="font-family:var(--font-mono);">${escapeHtml(t.timestamp)}</td>
             <td><b>${escapeHtml(t.symbol)}</b></td>
             <td><span class="status-pill ${t.side === 'BUY' ? 'ok' : 'warn'}">${escapeHtml(t.side)}</span></td>
-            <td style="font-family:var(--font-mono);">${t.entry_price} ➔ ${t.exit_price}</td>
+            <td style="font-family:var(--font-mono);">${t.entry_price} → ${t.exit_price}</td>
             <td style="font-family:var(--font-mono); font-weight:700; color:${pnl >= 0 ? 'var(--emerald)' : 'var(--rose)'};">
               ${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}
             </td>
@@ -3498,12 +3682,12 @@
       storesGrid.innerHTML = (fn.stores || []).map(s => `
         <div class="panel-card">
           <div class="panel-title">
-            <span>🏪 ${escapeHtml(s.name)}</span>
+            <span>${lucideStationSvg("store", 16)} ${escapeHtml(s.name)}</span>
             <span class="status-pill ok">${s.synced_orders} ĐƠN</span>
           </div>
-          <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-            ☁️ ${escapeHtml(s.address)}<br/>
-            🛡️ Trạng thái: <b style="color:var(--emerald);">${escapeHtml(s.status)}</b> • Bảo mật Zero-PII
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+            ${escapeHtml(s.address)}<br/>
+            Trạng thái: <b style="color:var(--emerald);">${escapeHtml(s.status)}</b> • Bảo mật Zero-PII
           </div>
           <div style="font-size:11.5px; font-weight:700; color:var(--cyan); margin-bottom:6px;">GHI NHỚ CHIẾN LƯỢC TỪ AI AGENCY:</div>
           <div style="display:flex; flex-direction:column; gap:7px;">
@@ -3520,7 +3704,7 @@
       agGrid.innerHTML = (fn.agencies || []).map(a => `
         <div class="station-node" style="cursor:default;">
           <div class="station-top">
-            <span class="station-name">🤖 ${escapeHtml(a.name)}</span>
+            <span class="station-name" style="display:inline-flex; align-items:center; gap:6px;">${lucideStationSvg("bot", 15)} ${escapeHtml(a.name)}</span>
             <span class="status-pill ok">${escapeHtml(a.state)}</span>
           </div>
           <div class="station-role">${escapeHtml(a.role)}</div>
@@ -3627,7 +3811,7 @@
 
     function boostDagParticles() {
       particleSpeedMultiplier = 3.2;
-      showToast("⚡ Đã kích hoạt xung tín hiệu cao tốc trên toàn mạch Node DAG!");
+      showToast("Đã kích hoạt xung tín hiệu cao tốc trên toàn mạch Node DAG.");
       setTimeout(() => { particleSpeedMultiplier = 1.0; }, 3500);
     }
 
@@ -3700,8 +3884,8 @@
           ctx.fillStyle = n.color;
           ctx.fill();
 
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "700 11.5px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#ededed";
+          ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
           ctx.textAlign = "center";
           const lines = n.label.split("\n");
           lines.forEach((line, idx) => {

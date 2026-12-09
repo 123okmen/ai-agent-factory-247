@@ -1,0 +1,160 @@
+/* ==========================================================================
+   SHARED DESIGN TOKENS — UNSLOP 2026 CROSS-PLATFORM SYSTEM
+   Shared across all 6 web apps (Mobile 390px, Tablet 834px, Desktop 1440px, TV 1920px).
+   Based on unslop by Damir Sokolovsky (CC BY 4.0) & unified 4/8px scale.
+   ========================================================================== */
+
+:root {
+  /* 1. Spacing Scale (4/8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 2. Radius Scale (No arbitrary 20px+ pills) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-inner: calc(var(--radius-md) - var(--space-1)); /* 8px nested math */
+
+  /* 3. Type Scale (Vietnamese-ready) */
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Cormorant Garamond", "Be Vietnam Pro", Georgia, "Times New Roman", serif;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+  --text-4xl: 56px;
+
+  --leading-body: 1.5;
+  --leading-heading: 1.15;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+
+  /* 4. Tinted Neutral Ramps (Select per product; chrome stays calm) */
+  /* Graphite Dark */
+  --ramp-graphite-deep: #0f0f10;
+  --ramp-graphite-bg: #141415;
+  --ramp-graphite-card: #19191b;
+  --ramp-graphite-raised: #232325;
+  --ramp-graphite-text: #ededed;
+  --ramp-graphite-secondary: #a1a1a6;
+  --ramp-graphite-muted: #8a8a93;
+  --ramp-graphite-hairline: rgba(237, 237, 237, 0.08);
+
+  /* Ink Dark */
+  --ramp-ink-deep: #07080d;
+  --ramp-ink-bg: #0b0d14;
+  --ramp-ink-card: #11141c;
+  --ramp-ink-raised: #1a1e28;
+  --ramp-ink-text: #eef0f5;
+  --ramp-ink-secondary: #a3a9b8;
+  --ramp-ink-muted: #848ca1;
+  --ramp-ink-hairline: rgba(238, 240, 245, 0.08);
+
+  /* Warm Dark */
+  --ramp-warm-dark-deep: #12110f;
+  --ramp-warm-dark-bg: #161513;
+  --ramp-warm-dark-card: #1c1a18;
+  --ramp-warm-dark-raised: #262421;
+  --ramp-warm-dark-text: #efe9de;
+  --ramp-warm-dark-secondary: #aaa398;
+  --ramp-warm-dark-muted: #8f897e;
+  --ramp-warm-dark-hairline: rgba(239, 233, 222, 0.08);
+
+  /* Warm Light (Paper / Craft / Food / Editorial) */
+  --ramp-warm-light-bg: #f7f4ee;
+  --ramp-warm-light-card: #fdfbf7;
+  --ramp-warm-light-raised: #efe9df;
+  --ramp-warm-light-text: #1f1b16;
+  --ramp-warm-light-secondary: #5e554a;
+  --ramp-warm-light-muted: #6e655a;
+  --ramp-warm-light-hairline: rgba(31, 27, 22, 0.09);
+
+  /* Graphite Light */
+  --ramp-paper-light-bg: #fafafa;
+  --ramp-paper-light-card: #ffffff;
+  --ramp-paper-light-raised: #f4f4f5;
+  --ramp-paper-light-text: #171717;
+  --ramp-paper-light-secondary: #525252;
+  --ramp-paper-light-muted: #666666;
+  --ramp-paper-light-hairline: rgba(23, 23, 23, 0.09);
+
+  /* Semantic Status (WCAG AA toned) */
+  --status-positive-dark: #4cc38a;
+  --status-positive-light: #15803d;
+  --status-negative-dark: #e5484d;
+  --status-negative-light: #dc2626;
+  --status-warning-dark: #eab308;
+  --status-warning-light: #b45309;
+
+  /* Default Surface & Single Accent Mapping (Overridden per web) */
+  --surface-deep: var(--ramp-graphite-deep);
+  --surface-bg: var(--ramp-graphite-bg);
+  --surface-card: var(--ramp-graphite-card);
+  --surface-raised: var(--ramp-graphite-raised);
+  --text-primary: var(--ramp-graphite-text);
+  --text-secondary: var(--ramp-graphite-secondary);
+  --text-muted: var(--ramp-graphite-muted);
+  --border-hairline: var(--ramp-graphite-hairline);
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-subtle: rgba(37, 99, 235, 0.12);
+
+  /* 5. Elevation (Max 2 low, muted neutral levels — zero colored glow) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* 6. Motion (Ease-out only, GPU-safe properties only) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-modal: 250ms;
+
+  /* 7. Layout & Accessibility Contract */
+  --container-max: 1280px;
+  --measure-max: 72ch;
+  --tap-min: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--accent);
+
+  /* 8. TV 10-Foot Experience */
+  --tv-safe-area: 5%;
+  --tv-text-min: 24px;
+  --tv-focus-scale: 1.03;
+}
+
+/* Global Keyboard & TV D-Pad Focus Visibility */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Tabular Numbers Utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
